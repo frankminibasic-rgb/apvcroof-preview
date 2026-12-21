@@ -5198,3 +5198,77 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
   .hc-pick-row { grid-template-columns: 1fr; gap: 0.35rem; }
   .hc-pick-arrow { width: 1.6rem; height: 1.6rem; transform: rotate(90deg); }
 }
+/* roof-heat-insulation: blue palette only (#0E3A78 #1F7ED6 #D9E8F7 #EDEFF3 #3B434C) */
+.hc-verdict { background: linear-gradient(180deg, #D9E8F7 0%, #FFFFFF 55%); border-color: #D9E8F7; }
+.hc-legend span::before { background: #1F7ED6; }
+.hc-legend .is-pu::before { background: #3B434C; }
+.hc-bar-fill { background: #EDEFF3; }
+.hc-bar-fill::after { background: linear-gradient(90deg, #1F7ED6, #0E3A78); }
+.hc-bar.is-pu .hc-bar-fill::after { background: #3B434C; }
+.hc-bar strong { color: #0E3A78; }
+.hc-bar.is-pu strong { color: #3B434C; }
+.hc-diff { background: #0E3A78; }
+.hc-mark.is-good { background: #0E3A78; color: #FFFFFF; }
+.hc-mark.is-mid { background: #D9E8F7; color: #1F7ED6; }
+.hc-mark.is-bad { background: #EDEFF3; color: #3B434C; }
+.hc-table thead th { background: #EDEFF3; }
+.hc-table tbody th { background: #FFFFFF; }
+.hc-table .is-apvc { background: #D9E8F7; color: #0E3A78; }
+.hc-table thead th.is-apvc { background: #0E3A78; }
+.hc-table thead th.is-apvc small { color: #D9E8F7; }
+.hc-pick-row { background: #EDEFF3; border-color: #EDEFF3; }
+.hc-pick-arrow { background: #1F7ED6; }
+/* roof-installation: tidy top + service cards */
+.svc-page .pp-model-chip { gap: 0.2rem; padding: 0.85rem 1rem; }
+.svc-page .pp-model-chip strong { font-size: 1.2rem; line-height: 1.3; }
+.svc-page .pp-model-chip .pp-model-more { margin-top: 0.2rem; font-weight: 600; color: #1F7ED6; }
+.svc-page .pp-summary .eps-stat span.is-wrap { white-space: normal; }
+.svc-page .pp-model-card header { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.svc-page .pp-model-ribs { font-size: 0.82rem; }
+.svc-page .pp-model-name { font-size: 1.25rem; }
+.svc-card-cta { margin: 0.25rem 1.1rem 1.1rem; }
+.svc-card-cta .btn { width: 100%; justify-content: center; }
+/* roof-installation: before-after cards */
+.ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.ba-card { overflow: hidden; border-radius: 16px; background: #FFFFFF; border: 1px solid rgba(14, 58, 120, 0.12); box-shadow: 0 12px 26px -20px rgba(14, 58, 120, 0.6); }
+.ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #FFFFFF; }
+.ba-pair figure { position: relative; margin: 0; }
+.ba-pair img { display: block; width: 100%; height: auto; aspect-ratio: 31 / 17; object-fit: cover; }
+.ba-tag { position: absolute; left: 0.55rem; top: 0.55rem; padding: 0.15rem 0.65rem; border-radius: 99px; background: #3B434C; color: #FFFFFF; font: 700 0.82rem/1.5 var(--font-display); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+.ba-pair .is-after .ba-tag { background: #1F7ED6; }
+.ba-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.8rem; padding: 0.75rem 0.95rem 0.85rem; }
+.ba-info h3 { margin: 0; font: 700 1rem/1.4 var(--font-display); color: var(--ink); }
+.ba-place { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.88rem; font-weight: 600; color: #0E3A78; white-space: nowrap; }
+.ba-place svg { width: 1rem; height: 1rem; color: #1F7ED6; }
+.ba-more { margin-top: 1rem; }
+.ba-more > summary { display: flex; justify-content: center; width: max-content; margin: 0 auto; padding: 0.6rem 1.4rem; border-radius: 99px; border: 1.5px solid #1F7ED6; color: #1F7ED6; font: 700 0.95rem/1.3 var(--font-display); cursor: pointer; list-style: none; }
+.ba-more > summary::-webkit-details-marker { display: none; }
+.ba-more[open] > summary { display: none; }
+.ba-more .ba-grid { margin-top: 0; }
+@media (max-width: 760px) { .ba-grid { grid-template-columns: 1fr; } }
+/* roof-installation: on-site work strip */
+.onsite-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+.onsite-grid figure { margin: 0; overflow: hidden; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(14, 58, 120, 0.12); box-shadow: 0 10px 24px -20px rgba(14, 58, 120, 0.6); }
+.onsite-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.onsite-grid figcaption { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.8rem; font: 700 0.95rem/1.35 var(--font-display); color: var(--ink); }
+.onsite-grid figcaption b { display: grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #1F7ED6; color: #FFFFFF; font-size: 0.82rem; }
+@media (max-width: 900px) { .onsite-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* roof-installation: bigger before-after photos, smaller text */
+.ba-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+.ba-pair { gap: 4px; }
+.ba-tag { left: 0.7rem; top: 0.7rem; padding: 0.2rem 0.8rem; font-size: 0.9rem; }
+.ba-info { padding: 0.5rem 0.9rem 0.6rem; gap: 0.2rem 0.8rem; }
+.ba-info h3 { font-size: 0.88rem; font-weight: 600; color: var(--ink-secondary); }
+.ba-place { font-size: 0.8rem; }
+.ba-place svg { width: 0.85rem; height: 0.85rem; }
+/* factory-roof: problem cards + drone shot */
+.fx-fixes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
+.fx-fix { display: grid; gap: 0.25rem; align-content: start; padding: 0.95rem 1rem; border-radius: 14px; background: #EDEFF3; }
+.fx-fix i { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: 0.25rem; border-radius: 10px; background: #1F7ED6; color: #FFFFFF; }
+.fx-fix i svg { width: 1.2rem; height: 1.2rem; }
+.fx-fix strong { font: 700 1.02rem/1.35 var(--font-display); color: #0E3A78; }
+.fx-fix span { font-size: 0.9rem; line-height: 1.5; color: var(--ink-secondary); }
+.fx-hero-shot { margin: 0 0 1rem; }
+.fx-hero-shot img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.fx-hero-shot figcaption { margin-top: 0.45rem; text-align: center; font-size: 0.9rem; color: var(--ink-secondary); }
+@media (max-width: 520px) { .fx-fixes { grid-template-columns: 1fr; } }
