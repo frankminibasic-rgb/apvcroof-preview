@@ -4525,42 +4525,42 @@ html:has(.product-dialog[open]) { overflow:hidden; }
 .rust-compare > h3 { margin: 0 0 1.25rem; font: 700 clamp(1.3rem, 2.6vw, 2rem)/1.3 var(--font-display); color: var(--ink); }
 .rust-grid { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
 .rust-grid li, .test-card { position: relative; overflow: hidden; border-radius: 18px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(14, 58, 120, 0.08), 0 14px 30px -8px rgba(14, 58, 120, 0.26); }
-.rust-grid li { display: grid; grid-template-columns: 1fr 1fr; align-content: start; padding-bottom: 1rem; }
+.rust-grid li { display: grid; grid-template-columns: 1fr 1fr; align-content: start; padding-bottom: 0.65rem; }
 .rust-grid li > :not(.side) { grid-column: 1 / -1; }
-.rust-grid img { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 15%; -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent); mask-image: linear-gradient(to bottom, #000 74%, transparent); }
-.rust-grid li::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; aspect-ratio: 6 / 5; background: linear-gradient(to bottom, #FFFFFF 74%, rgba(255, 255, 255, 0) 96%) center / 3px 100% no-repeat; pointer-events: none; }
-.rust-grid h4 { position: relative; margin: 0; font: 700 1.3rem/1.3 var(--font-display); color: var(--ink); }
-.rust-grid p { margin: 0.1rem 0 0; font-size: 1rem; line-height: 1.4; color: #3B434C; }
+.rust-grid img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 15%; -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent); mask-image: linear-gradient(to bottom, #000 84%, transparent); }
+.rust-grid li::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; aspect-ratio: 5 / 6; background: linear-gradient(to bottom, #FFFFFF 84%, rgba(255, 255, 255, 0) 97%) center / 3px 100% no-repeat; pointer-events: none; }
+.rust-grid h4 { position: relative; margin: 0; font: 700 1.05rem/1.28 var(--font-display); color: var(--ink); }
+.rust-grid p { margin: 0.08rem 0 0; font-size: 0.85rem; line-height: 1.35; color: #3B434C; }
 
 
-.side { display: inline-block; padding: 0.1rem 0.7rem; border-radius: 99px; background: #E3E6EB; color: #3B434C; font: 600 0.92rem/1.6 var(--font-display); }
+.side { display: inline-block; padding: 0.05rem 0.55rem; border-radius: 99px; background: #E3E6EB; color: #3B434C; font: 600 0.78rem/1.55 var(--font-display); }
 .side.is-apvc { background: #0E3A78; color: #FFFFFF; }
-.rust-grid .side { position: relative; z-index: 2; justify-self: center; margin: -1.3rem 0 0.35rem; }
+.rust-grid .side { position: relative; z-index: 2; justify-self: center; margin: -1.05rem 0 0.2rem; }
 
 .test-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 
-.test-card h4 { margin: 0; padding: 0 0.8rem 0.9rem; font: 700 1.3rem/1.35 var(--font-display); color: var(--ink); }
+.test-card h4 { margin: 0; padding: 0 0.65rem 0.5rem; font: 700 1.02rem/1.3 var(--font-display); color: var(--ink); }
 .test-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #FFFFFF; }
 .test-pair figure { margin: 0; min-width: 0; }
 
 .test-pair img { display: block; width: 100%; height: auto; }
-.test-pair figcaption { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.6rem 0.3rem 0.4rem; font-size: 1rem; line-height: 1.3; color: #3B434C; white-space: nowrap; }
-.test-pair figcaption strong { font: 700 1.7rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; color: #3B434C; }
+.test-pair figcaption { display: flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.35rem 0.25rem 0.18rem; font-size: 0.85rem; line-height: 1.25; color: #3B434C; white-space: nowrap; }
+.test-pair figcaption strong { font: 700 1.22rem/1.15 var(--font-display); font-variant-numeric: tabular-nums; color: #3B434C; }
 .test-pair figure.is-apvc figcaption, .test-pair figure.is-apvc strong { color: #0E3A78; }
-.rust-compare > p.test-note { margin: 0.9rem auto 0; max-width: none; font-size: 0.88rem; line-height: 1.45; }
+.rust-compare > p.test-note { margin: 0.75rem auto 0; max-width: none; font-size: 0.82rem; line-height: 1.45; }
 @media (max-width: 760px) {
   .rust-compare > h3 { margin-bottom: 0.8rem; }
   .rust-grid { display: flex; gap: 0.7rem; margin: 0 calc(var(--gutter) * -1); padding: 0.2rem var(--gutter) 1.8rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); scrollbar-width: none; }
   .rust-grid::-webkit-scrollbar { display: none; }
-  .rust-grid li { flex: 0 0 46%; scroll-snap-align: start; padding-bottom: 0.65rem; }
-  .rust-grid h4 { font-size: 1.12rem; }
-  .rust-grid p { font-size: 0.86rem; white-space: nowrap; }
-  .side { padding: 0.05rem 0.5rem; font-size: 0.82rem; }
-  .rust-grid .side { margin: -1.1rem 0 0.25rem; }
+  .rust-grid li { flex: 0 0 46%; scroll-snap-align: start; padding-bottom: 0.55rem; }
+  .rust-grid h4 { font-size: 0.98rem; }
+  .rust-grid p { font-size: 0.78rem; white-space: nowrap; }
+  .side { padding: 0.04rem 0.45rem; font-size: 0.72rem; }
+  .rust-grid .side { margin: -0.95rem 0 0.18rem; }
   .test-grid { grid-template-columns: 1fr; gap: 0.8rem; }
-  .test-card h4 { padding: 0 0.6rem 0.65rem; font-size: 1.15rem; }
-  .test-pair figcaption { gap: 0.4rem; padding: 0.4rem 0.2rem; font-size: 0.95rem; }
-  .test-pair figcaption strong { font-size: 1.45rem; }
+  .test-card h4 { padding: 0 0.55rem 0.45rem; font-size: 0.96rem; }
+  .test-pair figcaption { gap: 0.3rem; padding: 0.28rem 0.2rem 0.14rem; font-size: 0.8rem; }
+  .test-pair figcaption strong { font-size: 1.12rem; }
 }
 
 /* Estimator: how the sheet count was worked out */
