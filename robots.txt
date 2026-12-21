@@ -17,4 +17,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://www.upvcroofthailand.com/sitemap.xml
+Sitemap: https://apvcroof.com/sitemap.xml
