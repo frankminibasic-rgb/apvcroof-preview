@@ -114,6 +114,7 @@
 
   document.querySelectorAll('.product-open').forEach((button) => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (!panel) return; // cards that link to their own product page
     button.addEventListener('click', () => panel.showModal());
     panel.addEventListener('click', (event) => {
       if (event.target === panel || event.target.closest('a[href="#estimator"]')) panel.close();
