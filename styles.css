@@ -1252,11 +1252,10 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid var(--border);
 }
 .auth-photo img { width: 100%; height: 100%; object-fit: cover; }
-.auth-body { padding: 1.2rem 1.35rem; display: flex; gap: 1rem; align-items: center; }
-.sgs-badge {
-  width: 58px; height: 58px; object-fit: contain; flex-shrink: 0;
-  border-radius: 8px; border: 1px solid var(--border); background: #FFFFFF; padding: 4px;
-}
+.auth-body { padding: 1.2rem 1.35rem; display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; }
+.cert-row { display: flex; align-items: center; gap: 1.1rem; padding-top: 0.9rem; border-top: 1px solid #D5DAE1; }
+.cert-row strong { flex: 1; font-size: 1rem; line-height: 1.4; color: var(--ink); }
+.cert-row img { flex: none; width: auto; height: 48px; }
 .auth-body h4 { font-size: 0.98rem; margin-bottom: 0.25rem; }
 .auth-body p { font-size: 0.88rem; color: var(--ink-secondary); }
 
@@ -4188,6 +4187,9 @@ html:has(.product-dialog[open]) { overflow:hidden; }
   .structure-mini-card p { font-size: 0.82rem; line-height: 1.45; }
   .auth-photo { height: 92px; }
   .auth-body { padding: 0.75rem 0.85rem; gap: 0.7rem; }
+  .cert-row { gap: 0.8rem; }
+  .cert-row strong { font-size: 0.92rem; }
+  .cert-row img { height: 44px; }
 
   /* Calculator */
   #estimator .form-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem 0.6rem; align-items: end; }
@@ -4268,24 +4270,31 @@ html:has(.product-dialog[open]) { overflow:hidden; }
   .structure-mini-card p { font-size: 1.1rem; }
   .auth-body h4 { font-size: 1.22rem; }
   .auth-body p { font-size: 1.06rem; line-height: 1.6; }
-  .sgs-badge { width: 76px; height: 76px; }
 }
 @media (min-width: 1025px) {
   .tech-split { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 1.75rem; }
   .structure-proof-grid { grid-template-columns: 1fr; }
-  .tech-left { display: flex; flex-direction: column; gap: 1.15rem; align-self: stretch; }
-  .core-card { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem; padding: 1.1rem 1.35rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
-  .core-card h4 { margin: 0; font-size: 1.22rem; }
-  .core-card p { margin: 0; font-size: 1.06rem; line-height: 1.6; color: var(--ink-secondary); }
-  .core-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-  .core-compare > div { display: flex; flex-direction: column; padding-bottom: 0.85rem; border: 1px solid #D5DAE1; border-radius: 14px; overflow: hidden; }
-  .core-compare svg { display: block; width: 100%; height: auto; margin-bottom: 0.7rem; background: #EEF0F3; }
-  .core-compare strong, .core-compare span { padding-inline: 0.9rem; }
-  .core-compare strong { font-size: 1.06rem; color: var(--ink); }
-  .core-compare span { font-size: 0.98rem; line-height: 1.5; }
-  .core-card > a { color: #1668B5; font-weight: 600; text-decoration: underline; }
+  /* Right column ends level with the chemical engineer card */
+  .spec-column { align-self: stretch; grid-template-rows: auto auto 1fr; }
+  .auth-card { display: flex; flex-direction: column; }
+  .auth-photo { flex: none; aspect-ratio: 2 / 1; }
+  .auth-body { flex: 1; }
 }
-@media (max-width: 1024px) { .core-card { display: none; } }
+.tech-left { display: flex; flex-direction: column; gap: 1.15rem; align-self: stretch; min-width: 0; }
+.chem-card { flex: 1 1 auto; display: grid; grid-template-columns: 38% 1fr; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+.chem-photo { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 80%; contain: size; }
+.chem-body { display: flex; flex-direction: column; justify-content: space-between; gap: 0.7rem; min-width: 0; padding: 1.1rem 1.2rem; }
+@media (max-width: 600px) { .chem-card { grid-template-columns: 1fr; } .chem-photo { height: auto; aspect-ratio: 10 / 11; object-position: 50% 32%; contain: none; } }
+.chem-card h4 { margin: 0; font-size: 1.22rem; line-height: 1.45; }
+.chem-card p { margin: 0; font-size: 1.06rem; line-height: 1.6; color: var(--ink-secondary); }
+.chem-card p strong { color: var(--ink); }
+.chem-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.chem-list li { display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.6rem; white-space: nowrap; border: 1px solid #D5DAE1; border-radius: 12px; font-weight: 600; font-size: 1.06rem; color: var(--ink); }
+.chem-list svg { flex: none; width: 26px; height: 26px; fill: none; stroke: #C2410C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.chem-card .chem-ask { padding-top: 0.8rem; border-top: 1px solid #D5DAE1; }
+@media (max-width: 480px) { .chem-list li { gap: 0.45rem; padding: 0.6rem; font-size: 1rem; white-space: nowrap; } .chem-list svg { width: 22px; height: 22px; } }
+.chem-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chem-actions .btn { flex: 1 1 200px; }
 
 /* Chemical-resistant product posters above the industry cards */
 .chem-row { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
