@@ -2,8 +2,6 @@
    Grey page, headings outside, content in white inset cards, hairline separators. */
 .ios { background: #F2F2F7; }
 .ios main {
-  --font-display: -apple-system, 'SF Pro Thai', 'Google Sans', sans-serif;
-  --font-body: -apple-system, 'SF Pro Thai', 'Google Sans', sans-serif;
   --ink: #1C1C1E;
   --ink-secondary: #636368;
   --ink-muted: #636368;
