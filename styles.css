@@ -1255,7 +1255,7 @@ p:last-child { margin-bottom: 0; }
 .auth-body { padding: 1.2rem 1.35rem; display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; }
 .cert-row { display: flex; align-items: center; gap: 1.1rem; padding-top: 0.9rem; border-top: 1px solid #D5DAE1; }
 .cert-row strong { flex: 1; font-size: 1rem; line-height: 1.4; color: var(--ink); }
-.cert-row img { flex: none; width: auto; height: 48px; }
+.cert-row img { flex: none; width: auto; height: 38px; }
 .auth-body h4 { font-size: 0.98rem; margin-bottom: 0.25rem; }
 .auth-body p { font-size: 0.88rem; color: var(--ink-secondary); }
 
@@ -4189,7 +4189,7 @@ html:has(.product-dialog[open]) { overflow:hidden; }
   .auth-body { padding: 0.75rem 0.85rem; gap: 0.7rem; }
   .cert-row { gap: 0.8rem; }
   .cert-row strong { font-size: 0.92rem; }
-  .cert-row img { height: 44px; }
+  .cert-row img { height: 36px; }
 
   /* Calculator */
   #estimator .form-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem 0.6rem; align-items: end; }
@@ -5182,6 +5182,89 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
 .hc-bar.is-pu strong { color: #B4381F; }
 .hc-verdict .pp-price-note { margin: 0.3rem 0 0.9rem; }
 .hc-video { position: relative; max-width: 860px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 14px 30px -18px rgba(14, 58, 120, 0.6); }
+/* Roof colour photos: one large, six small. Choosing a colour swaps it into the large slot. */
+.deck-hint { margin: 0 0 0.7rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink-secondary); }
+.color-deck { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 212px; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.deck-legend, .sheet input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sheet { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 12px; color: var(--t); background: var(--c); cursor: pointer; }
+.sheet:has(:checked) { order: -1; grid-column: span 2; grid-row: span 2; cursor: default; }
+.sheet-photo { flex: 1; min-height: 0; overflow: hidden; }
+.sheet-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x) var(--y); }
+.sheet-text { display: flex; flex: none; align-items: baseline; gap: 0.5rem; padding: 0.4rem 0.7rem; white-space: nowrap; }
+.sheet-name { font: 600 0.9rem/1.5 var(--font-display); }
+.sheet-temp { order: 1; margin-left: auto; font: 700 1rem/1.4 var(--font-display); font-variant-numeric: tabular-nums; }
+.sheet-temp i { margin-left: 0.1em; font-size: 0.7em; font-style: normal; font-weight: 600; }
+.sheet-more { display: none; font-size: 0.9rem; line-height: 1.5; }
+.sheet:has(:checked) .sheet-text { padding: 0.5rem 0.9rem; }
+.sheet:has(:checked) .sheet-name { font-size: 1.05rem; }
+.sheet:has(:checked) .sheet-temp { font-size: 1.35rem; }
+.sheet:has(:checked) .sheet-more { display: block; }
+.sheet:has(:focus-visible) { outline: 3px solid #FFC72C; outline-offset: 2px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sheet-photo img { transition: transform 0.3s ease; }
+  .sheet:not(:has(:checked)):hover img { transform: scale(1.05); }
+}
+@media (max-width: 1080px) { .color-deck { grid-template-columns: repeat(3, 1fr); } .sheet:has(:checked) { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .color-deck { grid-template-columns: 1fr 1fr; grid-auto-rows: 154px; gap: 8px; }
+  .sheet-text { gap: 0.3rem; padding: 0.35rem 0.55rem; }
+  .sheet-name { font-size: 0.85rem; }
+  .sheet-temp { font-size: 0.95rem; }
+}
+/* Why dark sheets need closer purlins: shirt analogy above, purlin spacing drawn to scale below */
+.why-dark { margin-top: 1.8rem; }
+.why-dark h3 { margin: 0 0 0.3rem; font: 700 1.25rem/1.4 var(--font-display); color: var(--ink); }
+.why-dark p { max-width: none; }
+.why-dark > p:first-of-type { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.6; color: var(--ink-secondary); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.why-grid figure { display: flex; flex-direction: column; align-items: center; margin: 0; padding: 1.1rem 1rem 0.6rem; background: #EDEFF3; text-align: center; }
+.why-grid figure:nth-child(-n + 2) { border-radius: 14px 14px 0 0; }
+.why-grid svg { display: block; width: 100%; max-width: 250px; height: auto; }
+.why-grid .why-roof { padding: 0.9rem 1rem 1.2rem; border-radius: 0 0 14px 14px; }
+.why-grid .why-roof svg { max-width: 400px; }
+.why-grid figcaption { margin-top: 0.4rem; font-size: 1rem; line-height: 1.5; color: var(--ink-secondary); }
+.why-grid figcaption strong { display: block; font: 700 1.15rem/1.45 var(--font-display); color: var(--ink); }
+.why-roof figcaption { margin-top: 0; }
+.why-sum { margin: 1rem 0 0; font-size: 1.05rem; line-height: 1.65; color: var(--ink-secondary); }
+.why-sum strong { color: var(--ink); }
+@media (max-width: 760px) {
+  .why-grid { gap: 0 8px; }
+  .why-grid figure { padding: 0.8rem 0.5rem 0.5rem; }
+  .why-grid .why-roof { padding: 0.6rem 0.5rem 0.9rem; }
+  .why-grid figcaption { font-size: 0.92rem; }
+  .why-grid figcaption strong { font-size: 1.05rem; }
+  .why-grid figcaption strong .nowrap { display: block; }
+}
+.rc-advice { margin: 1.1rem 0 0; font-size: 1.08rem; line-height: 1.65; color: var(--ink-secondary); }
+.rc-advice strong { color: var(--ink); }
+.pp-price-note.rc-note { max-width: none; margin-top: 0.35rem; }
+.color-tip { margin: 0.55rem 0 0; font-size: 0.92rem; line-height: 1.5; color: var(--ink-secondary); }
+.color-tip a { color: #0E3A78; font-weight: 600; text-decoration: underline; }
+@media (max-width: 760px) {
+  .rc-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .rc-tile.is-white { grid-row: auto; }
+  .rc-tile.is-white img { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+  .rc-tile.is-white strong { font-size: 3.2rem; }
+  .rc-tile.is-green, .rc-tile.is-brick { height: 150px; }
+}
+/* House that passed the No.5 energy criteria */
+.no5-card { display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: #FFFFFF; box-shadow: var(--shadow-sm); }
+.no5-video { display: grid; align-items: stretch; background: #0E3A78; }
+.no5-video .video-facade { width: 100%; height: 100%; }
+.no5-video .video-facade img { opacity: 1; }
+.no5-video .video-frame { align-self: center; }
+.no5-list { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 0.6rem 1.4rem; }
+.no5-list > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.95rem 0; }
+.no5-list > div + div { border-top: 1px solid #D5DAE1; }
+.no5-list dt { font-weight: 600; font-size: 1.05rem; line-height: 1.4; color: var(--ink); }
+.no5-list small { display: block; margin-top: 0.1rem; font-weight: 400; font-size: 0.92rem; color: var(--ink-secondary); }
+.no5-list dd { flex: none; margin: 0; font: 700 1.7rem/1.2 var(--font-display); color: #0E3A78; }
+.no5-list dd span { font-size: 0.95rem; font-weight: 500; }
+.no5-list .is-main dd { font-size: 2.6rem; color: #1B7F3B; }
+.pp-price-note.no5-note { max-width: none; margin-top: 0.8rem; }
+@media (max-width: 760px) { .no5-card { grid-template-columns: 1fr; } .no5-list { padding: 0.3rem 1rem; } }
+@media (max-width: 760px) { .video-facade[data-yt="Ixv2HpDdp1c"] .play-badge { left: 22%; width: 48px; height: 48px; } }
+.proof-layout .video-body a { color: #FFFFFF; text-decoration: underline; }
 .hc-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .hc-mark { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; margin-right: 0.4rem; border-radius: 50%; font: 800 0.8rem/1 var(--font-display); vertical-align: 0.05rem; }
 .hc-mark.is-good { background: #DDF3E4; color: #15803D; }
@@ -5232,6 +5315,31 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
 .hc-table .is-apvc { background: #D9E8F7; color: #0E3A78; }
 .hc-table thead th.is-apvc { background: #0E3A78; }
 .hc-table thead th.is-apvc small { color: #D9E8F7; }
+/* 4-roof comparison on phones: APVC stays on the left, the visitor picks the rival on the right */
+.hc-vs { display: none; }
+@media (max-width: 760px) {
+  .hc-vs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; min-width: 0; margin: 0 0 0.8rem; padding: 0; border: 0; }
+  .hc-vs legend { margin-bottom: 0.5rem; padding: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  .hc-vs label { position: relative; cursor: pointer; }
+  .hc-vs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .hc-vs span { display: grid; place-items: center; min-height: 46px; padding: 0 0.2rem; border: 1px solid #B9C4D2; border-radius: 10px; background: #FFFFFF; font: 600 0.95rem/1.3 var(--font-display); color: #0E3A78; white-space: nowrap; }
+  .hc-vs :checked + span { border-color: #0E3A78; background: #0E3A78; color: #FFFFFF; }
+  .hc-vs :focus-visible + span { outline: 3px solid #FFC72C; outline-offset: 2px; }
+  .pp-page .hc-table-wrap { overflow: hidden; }
+  .hc-table, .hc-table thead, .hc-table tbody { display: block; min-width: 0; }
+  .hc-table { font-size: 1rem; }
+  .hc-table tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .hc-table thead th:first-child { display: none; }
+  .hc-table thead th { padding: 0.7rem 0.8rem; }
+  .hc-table thead th.is-apvc { border-radius: 0; }
+  .hc-table tbody th { position: static; grid-column: 1 / -1; width: auto; padding: 0.5rem 0.8rem; border-bottom: 0; background: #EDEFF3; font-weight: 700; color: var(--ink); }
+  .hc-table td { padding: 0.75rem 0.8rem 0.85rem; border-bottom: 0; }
+  .hc-table td .hc-mark { display: grid; margin: 0 0 0.35rem; }
+  .hc-table td small { margin-left: 0; font-size: 0.9rem; font-weight: 400; }
+  .hc-vs:has([value="pu"]:checked) + .hc-table-wrap tr > :nth-child(n + 4),
+  .hc-vs:has([value="steel"]:checked) + .hc-table-wrap tr > :is(:nth-child(3), :nth-child(5)),
+  .hc-vs:has([value="tile"]:checked) + .hc-table-wrap tr > :is(:nth-child(3), :nth-child(4)) { display: none; }
+}
 .hc-pick-row { background: #EDEFF3; border-color: #EDEFF3; }
 .hc-pick-arrow { background: #1F7ED6; }
 /* roof-installation: tidy top + service cards */

@@ -18,7 +18,7 @@
 
   <link rel="preload" href="assets/fonts/googlesans-var-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=20261221-112">
+  <link rel="stylesheet" href="styles.css?v=20261222-88">
 
   <script type="application/ld+json">
   {
@@ -47,7 +47,7 @@
         },
         "mainEntityOfPage": "https://apvcroof.com/roof-heat-insulation.html",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21"
+        "dateModified": "2026-12-22"
       },
       {
         "@type": "VideoObject",
@@ -89,7 +89,7 @@
             "name": "เลือกสีหลังคากันร้อนสีไหนเย็นที่สุด?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "แนะนำสีขาว (เช่น WH-01, WH-02, WH-03) เพราะสะท้อนแสงแดดได้ดีที่สุด ลดการดูดซับความร้อนและการยืดหดตัวของแผ่นได้มากกว่าสีเข้ม"
+              "text": "สีขาวเย็นที่สุด จากการวัดผิวด้านบนของแผ่น APVC สีขาวได้ 38.6°C สีเขียว 41.4°C และสีส้มอิฐ 41.9°C เพราะสีขาวสะท้อนแสงแดดได้ดีกว่า และช่วยลดการยืดหดตัวของแผ่น"
             }
           },
           {
@@ -221,6 +221,12 @@
         <section class="pp-section" aria-labelledby="compare4-title">
           <h2 id="compare4-title">เทียบหลังคากันร้อน 4 แบบยอดนิยม</h2>
           <p class="pp-sub"><span class="hc-mark is-good">✓</span> ดี &nbsp; <span class="hc-mark is-mid">△</span> พอใช้ &nbsp; <span class="hc-mark is-bad">✕</span> ไม่ดี</p>
+          <fieldset class="hc-vs">
+            <legend>เลือกหลังคาที่จะเทียบกับ APVC</legend>
+            <label><input type="radio" name="hcVs" value="pu" checked><span>บุโฟม PU</span></label>
+            <label><input type="radio" name="hcVs" value="steel"><span>เมทัลชีท</span></label>
+            <label><input type="radio" name="hcVs" value="tile"><span>กระเบื้อง</span></label>
+          </fieldset>
           <div class="eps-table-wrap hc-table-wrap">
             <table class="hc-table">
               <thead>
@@ -271,7 +277,6 @@
               </tbody>
             </table>
           </div>
-          <p class="hc-swipe" aria-hidden="true">← เลื่อนตารางซ้าย-ขวาเพื่อดูครบ →</p>
         </section>
 
         <section class="pp-section" aria-labelledby="proof-title">
@@ -305,6 +310,123 @@
               <h4>เสียงฝนเบากว่า 16.8 เดซิเบล</h4>
             </section>
           </div>
+        </section>
+
+        <section class="pp-section" id="roof-color" aria-labelledby="color-title">
+          <h2 id="color-title">หลังคา APVC สีไหนเย็นที่สุด?</h2>
+          <p class="pp-sub"><strong>สีขาวเย็นที่สุด</strong> วัดผิวด้านบนได้ 38.6°C <span class="nowrap">ส่วนสีส้มอิฐได้ 41.9°C</span> <span class="nowrap">ต่างกัน 3.3°C</span></p>
+          <p class="deck-hint">แตะรูปเพื่อขยาย <span class="nowrap">เรียงจากเย็นไปร้อน</span></p>
+          <fieldset class="color-deck">
+            <legend class="deck-legend">เลือกสีหลังคาเพื่อดูอุณหภูมิผิวแผ่น</legend>
+            <label class="sheet" style="--c:#E9EEF3;--t:#0E3A78;--x:51%;--y:46%">
+              <input type="radio" name="sheetColor" checked>
+              <span class="sheet-photo"><img src="assets/color-heat-white.webp" width="792" height="660" alt="เครื่องวัดอุณหภูมิผิวหลังคา APVC สีขาว แสดง 38.6 องศาเซลเซียส" loading="lazy"></span>
+              <span class="sheet-text"><span class="sheet-name">ขาว</span><span class="sheet-temp">38.6<i>°C</i></span><span class="sheet-more">เย็นที่สุดใน 7 สี</span></span>
+            </label>
+            <label class="sheet" style="--c:#C6DBEF;--t:#0E3A78;--x:48.5%;--y:54%">
+              <input type="radio" name="sheetColor">
+              <span class="sheet-photo"><img src="assets/color-heat-clear.webp" width="480" height="400" alt="เครื่องวัดอุณหภูมิผิวหลังคา APVC สีใสขุ่น แสดง 39.3 องศาเซลเซียส" loading="lazy"></span>
+              <span class="sheet-text"><span class="sheet-name">ใสขุ่น</span><span class="sheet-temp">39.3<i>°C</i></span><span class="sheet-more">แผ่นโปร่งแสง แสงผ่านได้</span></span>
+            </label>
+            <label class="sheet" style="--c:#A8B0BC;--t:#0B2B59;--x:50.4%;--y:62%">
+              <input type="radio" name="sheetColor">
+              <span class="sheet-photo"><img src="assets/color-heat-alu.webp" width="480" height="400" alt="เครื่องวัดอุณหภูมิผิวหลังคา APVC สีเทาอลูซิงค์ ค่าสูงสุด 41.0 องศาเซลเซียส" loading="lazy"></span>
+              <span class="sheet-text"><span class="sheet-name">เทาอลูซิงค์</span><span class="sheet-temp">41.0<i>°C</i></span><span class="sheet-more">ค่าสูงสุด (MAX) บนจอ</span></span>
+            </label>
+            <label class="sheet" style="--c:#115D9C;--t:#FFFFFF;--x:51.4%;--y:64%">
+              <input type="radio" name="sheetColor">
+              <span class="sheet-photo"><img src="assets/color-heat-blue.webp" width="480" height="400" alt="เครื่องวัดอุณหภูมิผิวหลังคา APVC สีน้ำเงิน แสดง 41.1 องศาเซลเซียส" loading="lazy"></span>
+              <span class="sheet-text"><span class="sheet-name">น้ำเงิน</span><span class="sheet-temp">41.1<i>°C</i></span><span class="sheet-more">ร้อนกว่าสีขาว 2.5°C</span></span>
+            </label>
+            <label class="sheet" style="--c:#728E73;--t:#0A1C11;--x:54%;--y:52%">
+              <input type="radio" name="sheetColor">
+              <span class="sheet-photo"><img src="assets/color-heat-green.webp" width="480" height="400" alt="เครื่องวัดอุณหภูมิผิวหลังคา APVC สีเขียว แสดง 41.4 องศาเซลเซียส" loading="lazy"></span>
+              <span class="sheet-text"><span class="sheet-name">เขียว</span><span class="sheet-temp">41.4<i>°C</i></span><span class="sheet-more">ร้อนกว่าสีขาว 2.8°C</span></span>
+            </label>
+            <label class="sheet" style="--c:#474D55;--t:#FFFFFF;--x:46.5%;--y:68%">
+              <input type="radio" name="sheetColor">
+              <span class="sheet-photo"><img src="assets/color-heat-gray.webp" width="480" height="400" alt="เครื่องวัดอุณหภูมิผิวหลังคา APVC สีเทาเข้ม แสดง 41.5 องศาเซลเซียส" loading="lazy"></span>
+              <span class="sheet-text"><span class="sheet-name">เทาเข้ม</span><span class="sheet-temp">41.5<i>°C</i></span><span class="sheet-more">ร้อนกว่าสีขาว 2.9°C</span></span>
+            </label>
+            <label class="sheet" style="--c:#A3431F;--t:#FFFFFF;--x:46%;--y:53%">
+              <input type="radio" name="sheetColor">
+              <span class="sheet-photo"><img src="assets/color-heat-brick.webp" width="480" height="400" alt="เครื่องวัดอุณหภูมิผิวหลังคา APVC สีส้มอิฐ แสดง 41.9 องศาเซลเซียส" loading="lazy"></span>
+              <span class="sheet-text"><span class="sheet-name">ส้มอิฐ</span><span class="sheet-temp">41.9<i>°C</i></span><span class="sheet-more">ร้อนกว่าสีขาว 3.3°C</span></span>
+            </label>
+          </fieldset>
+          <p class="rc-advice"><strong>เลือกยังไงดี:</strong> อยากให้เย็นที่สุดเลือกสีขาว <span class="nowrap">ถ้าชอบสีเข้ม</span> <span class="nowrap">ผิวหลังคาร้อนกว่าราว 3°C</span></p>
+          <p class="pp-price-note rc-note">เป็นอุณหภูมิผิวแผ่น ไม่ใช่อุณหภูมิในบ้าน <span class="nowrap">และวัดคนละครั้งกับผลเทียบหลังคาเหล็กด้านบน</span> <span class="nowrap">ผลจริงขึ้นกับแดด ลม และเวลาที่วัด</span></p>
+
+          <div class="why-dark" id="why-purlin">
+            <h3>ทำไมสีเข้มต้องวางแปถี่กว่า?</h3>
+            <p>เหมือนใส่เสื้อกลางแดด เสื้อสีเข้มดูดแดดมากกว่าเสื้อขาว <span class="nowrap">หลังคาก็เหมือนกัน</span></p>
+            <div class="why-grid">
+              <figure>
+                <svg viewBox="12 6 200 172" role="img" aria-label="เสื้อขาวสะท้อนแสงแดดออกไป">
+                  <circle cx="30" cy="26" r="16" fill="#FFC72C"/>
+                  <path d="M108 76 88 86 72 116l18 9 8-11v60h64v-60l8 11 18-9-16-30-20-10q-22 16-44 0Z" fill="#FFFFFF" stroke="#0E3A78" stroke-width="2.5" stroke-linejoin="round"/>
+                  <g fill="none" stroke="#F0A800" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M54 35 96 77 118 55M106 55h12v12"/>
+                    <path d="M122 34 164 76 204 36M190 36h14v14"/>
+                  </g>
+                </svg>
+                <figcaption><strong>สีขาว <span class="nowrap">สะท้อนแดด</span></strong>รับความร้อนน้อยกว่า</figcaption>
+              </figure>
+              <figure>
+                <svg viewBox="12 6 200 172" role="img" aria-label="เสื้อสีเข้มดูดแสงแดดเข้าไปในเนื้อผ้า">
+                  <circle cx="30" cy="26" r="16" fill="#FFC72C"/>
+                  <path d="M108 76 88 86 72 116l18 9 8-11v60h64v-60l8 11 18-9-16-30-20-10q-22 16-44 0Z" fill="#3B4149" stroke="#23282E" stroke-width="2.5" stroke-linejoin="round"/>
+                  <g fill="none" stroke="#F0A800" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M54 35 116 97M102 97h14V83"/>
+                    <path d="M100 34 152 86M138 86h14V72"/>
+                  </g>
+                  <g fill="none" stroke="#FF6A3D" stroke-width="4.5" stroke-linecap="round">
+                    <path d="M114 160c-7-8 7-14 0-22s7-14 0-20M130 160c-7-8 7-14 0-22s7-14 0-20M146 160c-7-8 7-14 0-22s7-14 0-20"/>
+                  </g>
+                </svg>
+                <figcaption><strong>สีเข้ม <span class="nowrap">ดูดแดด</span></strong>แผ่นร้อนกว่า <span class="nowrap">อ่อนตัวง่ายกว่า</span></figcaption>
+              </figure>
+              <figure class="why-roof">
+                <svg viewBox="0 0 324 74" role="img" aria-label="หลังคา BMH สีขาว วางแปห่างกันได้ถึง 100 เซนติเมตร">
+                  <g fill="#7A8593"><path d="M6 20h12v16H6zM106 20h12v16h-12zM206 20h12v16h-12zM306 20h12v16h-12z"/></g>
+                  <rect x="2" y="9" width="320" height="11" rx="2" fill="#FFFFFF" stroke="#0E3A78" stroke-width="2"/>
+                  <path d="M12 42v12M112 42v12M12 48h100" stroke="#0E3A78" stroke-width="2"/>
+                </svg>
+                <figcaption><strong>แปห่างได้ถึง <span class="nowrap">100 ซม.</span></strong>รุ่น BMH สีขาว</figcaption>
+              </figure>
+              <figure class="why-roof">
+                <svg viewBox="0 0 324 74" role="img" aria-label="หลังคา BMH สีอื่น วางแปห่างกันไม่เกิน 60 เซนติเมตร">
+                  <g fill="#7A8593"><path d="M6 20h12v16H6zM66 20h12v16H66zM126 20h12v16h-12zM186 20h12v16h-12zM246 20h12v16h-12zM306 20h12v16h-12z"/></g>
+                  <rect x="2" y="9" width="320" height="11" rx="2" fill="#3B4149" stroke="#23282E" stroke-width="2"/>
+                  <path d="M12 42v12M72 42v12M12 48h60" stroke="#0E3A78" stroke-width="2"/>
+                </svg>
+                <figcaption><strong>แปห่างไม่เกิน <span class="nowrap">60 ซม.</span></strong>รุ่น BMH สีอื่น</figcaption>
+              </figure>
+            </div>
+            <p class="why-sum"><strong>แปคือโครงที่รองรับแผ่นหลังคา</strong> วางถี่ขึ้น แผ่นที่ร้อนกว่าจึงมีจุดรับน้ำหนักมากขึ้น <span class="nowrap">ช่วยลดการแอ่นตัว</span></p>
+            <p class="pp-price-note rc-note">รุ่น BML และ BM760 วางแปไม่เกิน 40 ซม. ทุกสี</p>
+          </div>
+        </section>
+
+        <section class="pp-section" id="house-no5" aria-labelledby="no5-title">
+          <h2 id="no5-title">บ้านที่ใช้หลังคา APVC BESSER <span class="nowrap">ผ่านเกณฑ์บ้านเบอร์ 5</span></h2>
+          <p class="pp-sub">ผลประเมินบ้านโครงการจัดสรร ส่วนหลังคาได้คะแนนเต็ม</p>
+          <div class="no5-card">
+            <div class="no5-video">
+              <button type="button" class="video-facade" data-yt="Ixv2HpDdp1c" aria-label="เล่นวิดีโอ บ้านเบอร์ 5 ที่ใช้หลังคา APVC BESSER">
+                <img src="assets/video-house-no5.webp?v=3" width="1280" height="720" alt="" loading="lazy">
+                <span class="play-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="9,5 20,12 9,19"/></svg>
+                </span>
+              </button>
+            </div>
+            <dl class="no5-list">
+              <div class="is-main"><dt>คะแนนส่วนหลังคา<small>เต็ม 30</small></dt><dd>30</dd></div>
+              <div><dt>ความร้อนที่ผ่านหลังคา (RTTV)<small>ขั้นสูง: ต่ำกว่า 5</small></dt><dd>4.5 <span>W/m²</span></dd></div>
+              <div><dt>คะแนนรวมทั้งบ้าน<small>ผ่านที่ 100</small></dt><dd>113</dd></div>
+            </dl>
+          </div>
+          <p class="pp-price-note no5-note">ผลของแบบบ้าน 1 แบบ คะแนนรวมมาจากผนัง แอร์ ไฟ และโซลาร์เซลล์ด้วย <span class="nowrap">เป็นผลประเมินของตัวบ้าน</span> <span class="nowrap">ไม่ใช่ฉลากของแผ่นหลังคา</span></p>
         </section>
 
         <section class="pp-section" aria-labelledby="choose-title">
@@ -347,7 +469,7 @@
             </details>
             <details>
               <summary>เลือกสีหลังคากันร้อนสีไหนเย็นที่สุด?</summary>
-              <p>แนะนำ <strong>สีขาว</strong> (WH-01, WH-02, WH-03) เพราะสะท้อนแสงแดดได้ดีที่สุด ลดการดูดซับความร้อนและการยืดหดตัวของแผ่นได้มากกว่าสีเข้ม</p>
+              <p><strong>สีขาวเย็นที่สุด</strong> จากการวัดผิวด้านบนของแผ่น APVC สีขาวได้ 38.6°C สีเขียว 41.4°C และสีส้มอิฐ 41.9°C เพราะสีขาวสะท้อนแสงแดดได้ดีกว่า และช่วยลดการยืดหดตัวของแผ่น</p>
             </details>
             <details>
               <summary>มีหลังคาเดิมอยู่แล้ว ไม่อยากรื้อ แต่อยากให้บ้านเย็นขึ้นทำยังไงได้บ้าง?</summary>
@@ -474,6 +596,18 @@
     }
     var s = function () { if (h) h.classList.toggle('is-scrolled', window.scrollY > 18); };
     window.addEventListener('scroll', s, { passive: true }); s();
+    document.querySelectorAll('.video-facade[data-yt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.className = 'video-frame';
+        f.src = 'https://www.youtube.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+        f.title = b.getAttribute('aria-label');
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      });
+    });
   })();
   </script>
 </body>
