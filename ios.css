@@ -1,0 +1,190 @@
+/* iOS look for a knowledge page. Load after styles.css and add class "ios" to <body>.
+   Grey page, headings outside, content in white inset cards, hairline separators. */
+.ios { background: #F2F2F7; }
+.ios main {
+  --font-display: -apple-system, 'SF Pro Thai', 'Google Sans', sans-serif;
+  --font-body: -apple-system, 'SF Pro Thai', 'Google Sans', sans-serif;
+  --ink: #1C1C1E;
+  --ink-secondary: #636368;
+  --ink-muted: #636368;
+  --tint: #0A66C9;
+  --hair: #DCDCE1;
+  --cell: #FFFFFF;
+  --r: 22px;
+  background: #F2F2F7;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.ios main a:focus-visible, .ios main summary:focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; border-radius: 12px; }
+
+/* back link */
+.ios .product-breadcrumb { margin: 0 0 0.6rem; }
+.ios .product-breadcrumb span { display: none; }
+.ios .product-breadcrumb a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-size: 1.06rem; color: var(--tint); }
+.ios .product-breadcrumb a::before { content: ""; width: 0.62rem; height: 0.62rem; border: solid currentColor; border-width: 0 0 2.5px 2.5px; border-radius: 1px; transform: rotate(45deg); }
+
+/* page and headings */
+.ios .pp-page { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.ios .pp-page h1 { margin: 0 0 0.6rem; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.25; letter-spacing: -0.01em; }
+.ios .pp-page .h1-sub { margin-top: 0.1rem; font-size: 0.56em; font-weight: 600; letter-spacing: 0; color: var(--ink-secondary); }
+.ios .pp-lead { margin: 0; font-size: 1.12rem; }
+.ios .pp-page .pp-lead strong { color: var(--ink); }
+.ios .pp-page h2 { margin: 0 0 0.25rem; padding: 0; font-size: clamp(1.45rem, 3vw, 1.75rem); line-height: 1.35; letter-spacing: -0.005em; }
+.ios .pp-page h2::before { content: none; }
+.ios .pp-page .pp-section { margin-top: 3.25rem; padding-top: 0; border-top: 0; }
+.ios .pp-page .pp-section[id] { scroll-margin-top: 0; }
+.ios .pp-page .pp-sub, .ios .why-dark > p:first-of-type { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.6; color: var(--ink-secondary); }
+.ios .pp-sub strong { color: var(--ink); }
+.ios .pp-page p.pp-price-note { max-width: none; margin: 0.75rem 0 0; padding: 0 1rem; font-size: 0.92rem; line-height: 1.6; }
+
+/* buttons */
+.ios .pp-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.ios .pp-cta .btn { min-height: 54px; border: 0; border-radius: 16px; font: 600 1.08rem/1.3 var(--font-display); box-shadow: none; transform: none; transition: opacity 0.15s ease; }
+.ios .pp-cta .btn-line { background: #087F38; color: #FFFFFF; }
+.ios .pp-cta .btn-outline-dark { background: #E3E3E9; color: var(--tint); }
+.ios .pp-cta .btn:active { opacity: 0.6; }
+
+/* measured results: two Health-style cards */
+.ios .hc-verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 2rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.ios .hc-verdict > h2, .ios .hc-verdict > .pp-price-note, .ios .hc-verdict > .pp-cta { grid-column: 1 / -1; }
+.ios .hc-verdict > .pp-price-note { margin: 0; }
+.ios .hc-legend { display: none; }
+.ios .hc-metric { display: flex; flex-direction: column; padding: 1.15rem 1.25rem 1.3rem; border: 0; border-radius: var(--r); background: var(--cell); }
+.ios .hc-metric-head { display: block; flex: 1; margin: 0 0 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--hair); }
+.ios .hc-metric-head h3 { font-size: 1rem; font-weight: 600; color: var(--tint); }
+.ios .hc-diff { display: block; margin-top: 0.3rem; padding: 0; background: none; color: var(--ink); font-size: 1.45rem; line-height: 1.35; }
+.ios .hc-bar { position: relative; display: flex; flex-direction: column-reverse; align-items: stretch; gap: 0.2rem; margin: 0; }
+.ios .hc-bar + .hc-bar { margin-top: 0.85rem; }
+.ios .hc-bar strong { text-align: left; font-size: 1.6rem; line-height: 1.25; color: var(--ink); }
+.ios .hc-bar.is-pu strong { color: var(--ink-secondary); }
+.ios .hc-bar-label { position: absolute; left: 0.75rem; bottom: 0; z-index: 1; font-size: 0.95rem; font-weight: 600; line-height: 2rem; color: #FFFFFF; }
+.ios .hc-bar-fill { display: block; height: 2rem; border-radius: 9px; background: none; }
+.ios .hc-bar-fill::after { border-radius: 9px; background: #1370C8; }
+.ios .hc-bar.is-pu .hc-bar-fill::after { background: #76767C; }
+
+/* settings-style list of topics */
+.ios .hc-jump { display: block; margin-top: 2.6rem; }
+.ios .hc-jump > strong { display: block; margin: 0 0 0.55rem; padding: 0 1rem; font-size: 1rem; font-weight: 600; color: var(--ink-secondary); }
+.ios .ios-list { overflow: hidden; border-radius: var(--r); background: var(--cell); }
+.ios .hc-jump .ios-list { display: grid; grid-template-columns: 1fr 1fr; }
+.ios .hc-jump a { position: relative; display: flex; align-items: center; gap: 0.85rem; min-height: 58px; padding: 0 1.1rem; border: 0; border-radius: 0; background: none; font-size: 1.08rem; font-weight: 500; color: var(--ink); }
+.ios .hc-jump a:hover, .ios .product-related-card:hover { background: #F7F7FA; }
+.ios .hc-jump a:active, .ios .product-related-card:active { background: #E5E5EA; }
+.ios .hc-jump a svg { flex: none; width: 32px; height: 32px; padding: 6px; border-radius: 9px; background: var(--i, #1370C8); color: #FFFFFF; }
+.ios .hc-jump a::before { content: ""; position: absolute; right: 0; bottom: 0; left: calc(1.1rem + 32px + 0.85rem); height: 1px; background: var(--hair); }
+.ios .hc-jump a:nth-last-child(-n + 2)::before { content: none; }
+.ios .hc-jump a::after, .ios .product-related-card::after, .ios .pp-faq-list summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin-left: auto; border: solid #A9A9AF; border-width: 2.5px 2.5px 0 0; border-radius: 1px; transform: rotate(45deg); }
+
+/* video and photos */
+.ios .hc-video { max-width: none; border-radius: var(--r); box-shadow: none; }
+.ios .test-grid { gap: 0.8rem; }
+.ios .test-card { padding: 0; border: 0; border-radius: var(--r); background: var(--cell); box-shadow: none; }
+.ios .test-pair { gap: 8px; padding: 10px 10px 0; }
+.ios .test-pair figure, .ios .test-pair figure.is-apvc { border: 0; border-radius: 14px; background: #F2F2F7; box-shadow: none; }
+.ios .test-pair figcaption { padding: 0.55rem 0.4rem 0.6rem; font-size: 0.95rem; color: var(--ink-secondary); }
+.ios .test-pair figure .side, .ios .test-pair figure:not(.is-apvc) .side { padding: 0; background: none; font-weight: 600; color: var(--ink-secondary); }
+.ios .test-pair figure figcaption strong, .ios .test-pair figure:not(.is-apvc) figcaption strong { font-size: 1.3rem; color: var(--ink); }
+.ios .test-pair figure.is-apvc .side, .ios .test-pair figure.is-apvc figcaption strong { color: var(--tint); }
+.ios .test-pair::after { content: none; }
+.ios .test-card h4 { padding: 0.85rem 1rem 1.05rem; text-align: center; font-size: 1.12rem; color: var(--ink); }
+.ios .color-deck { gap: 10px; }
+.ios .sheet { border-radius: 16px; }
+.ios .sheet:has(:checked) { border-radius: var(--r); }
+.ios .sheet:has(:focus-visible) { outline-color: var(--tint); }
+.ios .deck-hint { margin-bottom: 0.7rem; }
+.ios .rc-advice { max-width: none; margin-top: 0.8rem; padding: 1rem 1.25rem; border-radius: var(--r); background: var(--cell); font-size: 1.06rem; }
+
+/* comparison */
+.ios .hc-mark { font-family: var(--font-display); }
+.ios .hc-mark.is-good { background: #1370C8; }
+.ios .hc-mark.is-mid { background: #D3E4F6; color: #0A4F9C; }
+.ios .hc-mark.is-bad { background: #E5E5EA; color: #55555A; }
+.ios .pp-page .hc-table-wrap { border-radius: var(--r); background: var(--cell); }
+.ios .hc-table th, .ios .hc-table td { border-bottom: 1px solid var(--hair); }
+.ios .hc-table tbody tr:last-child > * { border-bottom: 0; }
+.ios .hc-table thead th { padding-top: 1.05rem; background: none; color: var(--ink); }
+.ios .hc-table tbody th { background: none; font-weight: 500; color: var(--ink-secondary); }
+.ios .hc-table th:first-child { padding-left: 1.25rem; }
+.ios .hc-table td { color: var(--ink); }
+.ios .hc-table .is-apvc { background: #F7F7FA; font-weight: 600; color: var(--ink); }
+.ios .hc-table thead th.is-apvc { border-radius: 0; background: #F7F7FA; color: var(--tint); }
+.ios .hc-table thead th.is-apvc small { color: var(--ink-secondary); }
+.ios .hc-table td small { font-weight: 400; color: var(--ink-secondary); }
+
+/* dark sheets and purlins */
+.ios .why-grid { gap: 0 0.8rem; }
+.ios .why-grid figure { background: var(--cell); }
+.ios .why-grid figure:nth-child(-n + 2) { border-radius: var(--r) var(--r) 0 0; }
+.ios .why-grid .why-roof { margin-top: -1px; border-radius: 0 0 var(--r) var(--r); }
+.ios .why-sum { margin-top: 0.8rem; padding: 1rem 1.25rem; border-radius: var(--r); background: var(--cell); }
+
+/* No.5 house */
+.ios .no5-card { border: 0; border-radius: var(--r); background: var(--cell); box-shadow: none; }
+.ios .no5-list > div + div { border-color: var(--hair); }
+.ios .no5-list dt { font-weight: 500; }
+.ios .no5-list dd { color: var(--ink); }
+
+/* which model */
+.ios .hc-pick { gap: 0; margin-top: 0.8rem; overflow: hidden; border-radius: var(--r); background: var(--cell); }
+.ios .hc-pick-row { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 1.25rem; padding: 1.05rem 1.25rem; border: 0; border-radius: 0; background: none; }
+.ios .hc-pick-row + .hc-pick-row::before { content: ""; position: absolute; top: 0; right: 0; left: 1.25rem; height: 1px; background: var(--hair); }
+.ios .hc-pick-arrow { display: none; }
+.ios .hc-pick-job { font-size: 1.05rem; font-weight: 500; color: var(--ink-secondary); }
+.ios .hc-pick-model strong { font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.ios .hc-pick-model small { font-size: 0.98rem; }
+.ios .hc-pick-model a, .ios .pp-faq-list a { color: var(--tint); font-weight: 600; }
+
+/* questions */
+.ios .pp-page .pp-faq-list { margin-top: 0.8rem; overflow: hidden; border-radius: var(--r); background: var(--cell); }
+.ios .pp-page .pp-faq-list details { position: relative; padding: 0 1.25rem; border: 0; }
+.ios .pp-page .pp-faq-list details + details::before { content: ""; position: absolute; top: 0; right: 0; left: 1.25rem; height: 1px; background: var(--hair); }
+.ios .pp-page .pp-faq-list summary { display: flex; align-items: center; gap: 1rem; min-height: 58px; padding: 0.85rem 0; font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.ios .pp-faq-list summary::-webkit-details-marker { display: none; }
+.ios .pp-faq-list summary::after { transition: transform 0.2s ease; }
+.ios .pp-faq-list details[open] summary::after { transform: rotate(135deg); }
+.ios .pp-page .pp-faq-list details p { padding: 0 2rem 1.2rem 0; color: var(--ink-secondary); }
+
+/* closing card and related pages */
+.ios .pp-final { display: block; margin-top: 3.25rem; padding: 1.6rem 1.25rem 1.25rem; border-radius: var(--r); background: var(--cell); text-align: center; }
+.ios .pp-final p { font-size: 1.05rem; line-height: 1.6; }
+.ios .pp-final .pp-cta { margin-top: 1.2rem; }
+.ios .product-related { grid-template-columns: 1fr; gap: 0; margin-top: 3.25rem; }
+.ios .product-related h2 { margin-bottom: 0.8rem; font-size: clamp(1.45rem, 3vw, 1.75rem); }
+.ios .product-related-card { position: relative; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 1rem; padding: 0.8rem 1.25rem 0.8rem 1rem; border: 0; border-radius: 0; background: var(--cell); box-shadow: none; }
+.ios .product-related-card:hover { box-shadow: none; }
+.ios .product-related h2 + .product-related-card { border-radius: var(--r) var(--r) 0 0; }
+.ios .product-related-card:last-child { border-radius: 0 0 var(--r) var(--r); }
+.ios .product-related-card + .product-related-card::before { content: ""; position: absolute; top: 0; right: 0; left: calc(1rem + 64px + 1rem); height: 1px; background: var(--hair); }
+.ios .product-related-card img { width: 64px; height: 64px; border-radius: 14px; background: #F2F2F7; }
+.ios .product-related-card strong { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .ios .hc-verdict { grid-template-columns: 1fr; }
+  .ios .pp-page .pp-section, .ios .pp-final, .ios .product-related { margin-top: 2.6rem; }
+  .ios .pp-cta { grid-template-columns: 1fr; }
+  .ios .hc-jump .ios-list { grid-template-columns: 1fr; }
+  .ios .hc-jump a:nth-last-child(2)::before { content: ""; }
+
+  /* segmented control */
+  .ios .hc-vs { position: relative; gap: 0; margin-bottom: 0.8rem; }
+  .ios .hc-vs legend { font-weight: 400; color: var(--ink-secondary); }
+  .ios .hc-vs label { padding: 3px 0; background: #E3E3E9; }
+  .ios .hc-vs label:first-of-type { padding-left: 3px; border-radius: 13px 0 0 13px; }
+  .ios .hc-vs label:last-of-type { padding-right: 3px; border-radius: 0 13px 13px 0; }
+  .ios .hc-vs span { min-height: 42px; border: 0; border-radius: 10px; background: none; font-weight: 500; color: var(--ink); }
+  .ios .hc-vs :checked + span { background: #FFFFFF; color: var(--ink); font-weight: 600; box-shadow: 0 2px 7px rgba(0, 0, 0, 0.13); }
+  .ios .hc-vs :focus-visible + span { outline-color: var(--tint); }
+
+  .ios .hc-table thead tr { border-bottom: 1px solid var(--hair); }
+  .ios .hc-table th, .ios .hc-table td { border-bottom: 0; }
+  .ios .hc-table thead th, .ios .hc-table thead th.is-apvc { padding: 1rem 1.1rem 0.9rem; background: none; }
+  .ios .hc-table tbody tr + tr { border-top: 1px solid var(--hair); }
+  .ios .hc-table tbody th:first-child { padding: 0.9rem 1.1rem 0.1rem; background: none; font-size: 0.95rem; font-weight: 500; color: var(--ink-secondary); }
+  .ios .hc-table td, .ios .hc-table .is-apvc { padding: 0.4rem 1.1rem 1rem; background: none; }
+
+  .ios .test-grid { grid-template-columns: 1fr; }
+  .ios .why-grid { gap: 0 8px; }
+  .ios .hc-pick-row { grid-template-columns: 1fr; gap: 0.15rem; }
+  .ios .hc-pick-job { font-size: 0.98rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ios .pp-faq-list summary::after, .ios .pp-cta .btn { transition: none; } }

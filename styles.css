@@ -5212,8 +5212,6 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
   .sheet-temp { font-size: 0.95rem; }
 }
 /* Why dark sheets need closer purlins: shirt analogy above, purlin spacing drawn to scale below */
-.why-dark { margin-top: 1.8rem; }
-.why-dark h3 { margin: 0 0 0.3rem; font: 700 1.25rem/1.4 var(--font-display); color: var(--ink); }
 .why-dark p { max-width: none; }
 .why-dark > p:first-of-type { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.6; color: var(--ink-secondary); }
 .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
@@ -5315,6 +5313,45 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
 .hc-table .is-apvc { background: #D9E8F7; color: #0E3A78; }
 .hc-table thead th.is-apvc { background: #0E3A78; }
 .hc-table thead th.is-apvc small { color: #D9E8F7; }
+/* Heat page readability: larger headings and notes, a jump list, and nothing cut off on tablets */
+.hc-page h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.hc-page .h1-main, .hc-page .h1-sub { display: block; }
+.hc-page .h1-sub { margin-top: 0.15rem; font-size: 0.62em; font-weight: 600; line-height: 1.45; }
+.hc-page h2 { margin-bottom: 0.7rem; font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
+.hc-page .pp-section { margin-top: 3rem; padding-top: 2.6rem; }
+.hc-page .pp-sub { margin-top: 0; font-size: 1.06rem; }
+.hc-page .pp-price-note { font-size: 0.95rem; line-height: 1.65; }
+.hc-page .pp-section[id] { scroll-margin-top: -1.5rem; }
+.hc-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.6rem; }
+.hc-jump strong { margin-right: 0.4rem; font: 700 1.05rem/1.5 var(--font-display); color: var(--ink); }
+.hc-jump a { display: inline-grid; place-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid #B9C4D2; border-radius: 10px; background: #FFFFFF; font: 600 0.98rem/1.3 var(--font-display); color: #0E3A78; text-decoration: none; }
+.hc-jump a:hover { border-color: #0E3A78; background: #EDEFF3; }
+.hc-table td, .hc-table tbody th { font-size: 1rem; }
+.hc-table td { position: relative; padding-left: 2.75rem; }
+.hc-table td .hc-mark { position: absolute; top: 0.78rem; left: 0.75rem; margin: 0; }
+.hc-table td small { margin-left: 0; font-size: 0.92rem; }
+.hc-pick-job { font-size: 1.1rem; }
+.hc-pick-model strong { font-size: 1.15rem; }
+.hc-pick-model small { font-size: 1rem; }
+.hc-page .pp-faq-list { display: grid; grid-template-columns: 1fr; gap: 0; }
+.hc-page .pp-faq-list details { margin: 0; padding: 0; border: 0; border-bottom: 1px solid #D5DAE1; border-radius: 0; background: none; box-shadow: none; }
+.hc-page .pp-faq-list summary { padding: 1rem 0; font-size: 1.08rem; font-weight: 600; line-height: 1.55; }
+.hc-page .pp-faq-list details p { margin: 0; padding: 0 0 1.1rem; font-size: 1.05rem; line-height: 1.75; }
+@media (min-width: 761px) and (max-width: 1080px) {
+  .hc-table { min-width: 0; table-layout: fixed; }
+  .hc-table thead th:first-child { width: 17%; }
+  .hc-table tbody th { width: auto; }
+  .hc-table th, .hc-table td { padding: 0.8rem 0.65rem; }
+  .hc-table td .hc-mark { position: static; display: grid; margin: 0 0 0.35rem; }
+  .color-deck { grid-auto-rows: 172px; }
+  .no5-video .video-facade { height: auto; aspect-ratio: 16 / 9; align-self: center; }
+}
+@media (max-width: 760px) {
+  .hc-page .pp-section { margin-top: 2.2rem; padding-top: 1.9rem; }
+  .hc-jump { display: grid; grid-template-columns: 1fr 1fr; }
+  .hc-jump strong { grid-column: 1 / -1; }
+  .hc-jump a { padding: 0 0.4rem; }
+}
 /* 4-roof comparison on phones: APVC stays on the left, the visitor picks the rival on the right */
 .hc-vs { display: none; }
 @media (max-width: 760px) {
@@ -5334,7 +5371,7 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
   .hc-table thead th.is-apvc { border-radius: 0; }
   .hc-table tbody th { position: static; grid-column: 1 / -1; width: auto; padding: 0.5rem 0.8rem; border-bottom: 0; background: #EDEFF3; font-weight: 700; color: var(--ink); }
   .hc-table td { padding: 0.75rem 0.8rem 0.85rem; border-bottom: 0; }
-  .hc-table td .hc-mark { display: grid; margin: 0 0 0.35rem; }
+  .hc-table td .hc-mark { position: static; display: grid; margin: 0 0 0.35rem; }
   .hc-table td small { margin-left: 0; font-size: 0.9rem; font-weight: 400; }
   .hc-vs:has([value="pu"]:checked) + .hc-table-wrap tr > :nth-child(n + 4),
   .hc-vs:has([value="steel"]:checked) + .hc-table-wrap tr > :is(:nth-child(3), :nth-child(5)),
