@@ -222,7 +222,7 @@
     const notes = [`พื้นที่ ${sqm(r.area)} ตร.ม. · ระยะแป ${r.m.spanWhite && r.c.name.startsWith('ขาว') ? r.m.spanWhite : r.m.span}`,
       r.rows === 1 ? `แผ่นยาว ${m2(r.len)} ม. คลุมได้ตลอด ไม่ต้องต่อแผ่น` : `แผ่นยาว ${m2(r.len)} ม. ต่อ ${r.rows} ช่วง ซ้อนหัวท้าย 20 ซม.`];
     if (r.hip) notes.push('นับแผ่นปีกสกัดเต็มใบ เผื่อเศษตัดเฉียงไว้แล้ว');
-    else if (r.waste >= 0.2) notes.push(`เหลือเศษราว ${Math.round(r.waste * 100)}% สอบถามสั่งตัดตามความยาวจริงได้`);
+    else if (r.waste >= 0.2) notes.push(`เหลือเศษราว ${Math.round(r.waste * 100)}%${r.area >= MADE_TO_ORDER_MIN ? ' สอบถามสั่งผลิตตามความยาวจริงได้' : ''}`);
     if (r.c.min) notes.push(`สี${r.c.name}สั่งผลิตตั้งแต่ ${baht(r.c.min)} ตร.ม. ขึ้นไป`);
     $('outSpecNote').textContent = notes.join(' · ');
 
