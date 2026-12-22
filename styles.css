@@ -5683,3 +5683,28 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
 .fr-points li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: #1668B5; }
 .fr-points strong { color: var(--ink); }
 @media (max-width: 900px) { .fr-page .fr-what figure img { width: 13rem; } }
+.fr-points a { color: #1668B5; font-weight: 600; text-decoration: underline; }
+.fr-points.is-note li::before { content: "!"; left: 0.3rem; }
+.fr-what div > p + p { margin: 0.8rem 0 0; font-size: 1.05rem; line-height: 1.7; color: var(--ink-secondary); }
+.fr-what div > p.fr-small { font-size: 0.95rem; }
+
+/* colour fading by year */
+.kn-fade { display: grid; gap: 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.kn-fade > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 0.75rem clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
+.kn-fade h3 { margin: 0; font: 700 1.5rem/1.3 var(--font-display); color: var(--ink); }
+.kn-fade strong { font: 700 1.1rem/1.5 var(--font-display); color: #1668B5; }
+.kn-fade div p { margin: 0.1rem 0 0; line-height: 1.6; color: var(--ink-secondary); }
+.kn-fade ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 6.5rem; margin: 0; padding: 0; overflow: hidden; border-radius: 12px; list-style: none; }
+.kn-fade ol li { display: flex; align-items: flex-end; justify-content: center; padding: 0 0.1rem 0.6rem; font-size: 0.95rem; font-weight: 600; white-space: nowrap; color: #FFFFFF; background-image: linear-gradient(90deg, transparent 62%, rgba(255, 255, 255, 0.16) 62% 72%, transparent 72% 90%, rgba(0, 0, 0, 0.12) 90%); background-size: 33.34% 100%; }
+.kn-fade .c0 { background-color: #174A94; }
+.kn-fade .c1 { background-color: #35639F; }
+.kn-fade .c2 { background-color: #54779F; }
+.kn-fade .is-white { box-shadow: 0 0 0 1px #C3CFDB; background: linear-gradient(90deg, #FFFFFF 10%, #F8FAFB 30%, #F3F5F6 50%, #F1F1EE 70%, #F3F0E5 95%); }
+.kn-fade .is-white li { color: #33475C; background-image: linear-gradient(90deg, transparent 62%, rgba(60, 90, 120, 0.1) 62% 72%, transparent 72% 90%, rgba(60, 90, 120, 0.22) 90%); }
+.kn-fade ol .is-end { background: #DDE4EC; color: #4A5B6E; font-weight: 400; }
+.kn-fade + .fr-small { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .kn-fade > li { grid-template-columns: minmax(0, 1fr); }
+  .kn-fade ol { height: 5rem; }
+  .kn-fade ol li { font-size: 0.82rem; }
+}
