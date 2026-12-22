@@ -190,6 +190,7 @@
     const q = readInputs();
     const stock = els.thick.value === STOCK_THICKNESS;
     current = null;
+    $('copySpecBtn').textContent = 'คัดลอกสรุป';
     $('outArea').textContent = '—';
     $('estOrder').hidden = $('estItems').hidden = true;
     if (!q) {
@@ -231,7 +232,6 @@
 
   /* ---------- คัดลอกสรุป ---------- */
   const sizeText = r => `กว้าง ${m2(r.W)} × ยาว ${m2(r.L)} ม.` + (r.hip ? ` · ด้านสกัด ${m2(r.D)} ม.` : r.faces > 1 ? ` · ${r.faces} ผืน` : '');
-  let copyTimer;
   $('copySpecBtn').addEventListener('click', async () => {
     const r = current;
     if (!r) return;
@@ -247,9 +247,7 @@
     const btn = $('copySpecBtn');
     try {
       await navigator.clipboard.writeText(text);
-      clearTimeout(copyTimer);
       btn.textContent = 'คัดลอกแล้ว';
-      copyTimer = setTimeout(() => { btn.textContent = 'คัดลอกสรุป'; }, 2200);
     } catch {
       window.prompt('คัดลอกข้อความนี้เพื่อส่งทาง LINE @apvcroof', text);
     }

@@ -4438,6 +4438,12 @@ html:has(.product-dialog[open]) { overflow:hidden; }
 #estimator .result-box strong.is-text { display: block; font-size: 1.05rem; line-height: 1.9; }
 #estimator .result-note { margin: 0.8rem 0 0 !important; }
 .est-order { margin: 0.8rem 0 0; padding: 0.65rem 0.85rem; max-width: none; border-radius: 12px; background: #FFFFFF; color: var(--ink); font-size: 0.88rem; font-weight: 600; line-height: 1.5; }
+.est-line { padding-top: 1rem; border-top: 1px solid var(--navy-border); }
+.est-line h3 { margin: 0 0 0.6rem; font: 700 1.05rem/1.4 var(--font-display); color: #FFFFFF; }
+.est-steps { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; counter-reset: est; }
+.est-steps li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: 0.7rem; align-items: center; min-height: 48px; counter-increment: est; line-height: 1.45; color: #FFFFFF; }
+.est-steps li::before { content: counter(est); display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #FFFFFF; color: var(--ink); font: 700 1rem/1 var(--font-display); }
+.est-steps .btn { min-width: 8.4rem; padding-inline: 1rem; }
 .est-terms { margin: 0; max-width: none; font-size: 0.8rem; line-height: 1.5; color: var(--navy-muted); }
 .est-items summary { display: list-item; min-height: 40px; padding: 0.5rem 0; font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; cursor: pointer; }
 .est-items ul { list-style: none; margin: 0; padding: 0; }

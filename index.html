@@ -19,7 +19,7 @@
   <link rel="preload" href="assets/fonts/prompt-600-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/googlesans-var-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=20261222-58">
+  <link rel="stylesheet" href="styles.css?v=20261222-59">
 
   <!-- Structured Data: LocalBusiness, Product & FAQPage (SEO + AI Search Ready) -->
   <script type="application/ld+json">
@@ -2068,10 +2068,17 @@
 
             <div class="result-actions" id="estActions">
               <a href="tel:0814921600" class="btn btn-accent">โทรถามราคา 081-492-1600</a>
-              <a href="https://lin.ee/vpOLbAx" target="_blank" rel="noopener noreferrer" class="btn btn-line">ถามราคาทาง LINE</a>
-              <button type="button" class="btn btn-outline-light" id="copySpecBtn">คัดลอกสรุป</button>
             </div>
-            <p class="est-terms">จำนวนเป็นค่าประเมินเบื้องต้น ราคาขึ้นอยู่กับรุ่น สี และหน้างาน คัดลอกสรุปแล้วส่งทาง LINE ได้</p>
+
+            <div class="est-line">
+              <h3>หรือถามราคาทาง LINE</h3>
+              <ol class="est-steps">
+                <li><span>คัดลอกขนาดและจำนวนแผ่น</span><button type="button" class="btn btn-outline-light" id="copySpecBtn">คัดลอกสรุป</button></li>
+                <li><span>เปิด LINE วางในแชต แล้วกดส่ง</span><a href="https://lin.ee/vpOLbAx" target="_blank" rel="noopener noreferrer" class="btn btn-line">เปิด LINE</a></li>
+                <li><span>รอทีมงานแจ้งราคากลับ</span></li>
+              </ol>
+            </div>
+            <p class="est-terms">จำนวนเป็นค่าประเมินเบื้องต้น ราคาขึ้นอยู่กับรุ่น สี และหน้างาน</p>
           </div>
         </div>
       </div>
@@ -2558,7 +2565,7 @@
     </div>
   </div>
 
-  <script src="estimator.js?v=20261222-58" defer></script>
+  <script src="estimator.js?v=20261222-59" defer></script>
   <script src="app.js?v=20261222-44" defer></script>
 </body>
 </html>
