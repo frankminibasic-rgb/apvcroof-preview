@@ -19,7 +19,7 @@
   <link rel="preload" href="assets/fonts/prompt-600-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/googlesans-var-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=20261221-112">
+  <link rel="stylesheet" href="styles.css?v=20261222-58">
 
   <!-- Structured Data: LocalBusiness, Product & FAQPage (SEO + AI Search Ready) -->
   <script type="application/ld+json">
@@ -1961,9 +1961,9 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">คำนวณจำนวนแผ่นและราคาหลังคากันร้อนเบื้องต้น</h2>
+            <h2 class="section-title">คำนวณจำนวนแผ่นหลังคากันร้อนเบื้องต้น</h2>
             <p class="section-desc">
-              เลือกทรงหลังคาและกรอกขนาด ระบบจะคำนวณจำนวนแผ่น อุปกรณ์ และราคาประเมินให้
+              เลือกทรงหลังคาและกรอกขนาด ระบบจะคำนวณจำนวนแผ่นและอุปกรณ์ให้ ส่วนราคาโทรถามทีมงานได้เลย
             </p>
           </div>
         </div>
@@ -2052,8 +2052,8 @@
                   <strong id="outSheets">—</strong>
                 </div>
                 <div class="result-box">
-                  <span>ราคารวมโดยประมาณ</span>
-                  <strong id="estPrice">—</strong>
+                  <span>พื้นที่หลังคา</span>
+                  <strong id="outArea">—</strong>
                 </div>
               </div>
               <p class="result-note result-how" id="outHow"></p>
@@ -2061,37 +2061,19 @@
               <p class="result-note" id="outSpecNote"></p>
             </div>
 
-            <form class="est-lead" id="estLead" novalidate>
-              <input type="text" id="leadName" aria-label="ชื่อ" placeholder="ชื่อ" autocomplete="name">
-              <input type="tel" id="leadPhone" aria-label="เบอร์โทร" placeholder="เบอร์โทร" inputmode="tel" autocomplete="tel">
-              <input type="text" id="leadAddr" aria-label="สถานที่ติดตั้ง" placeholder="สถานที่ติดตั้ง เช่น อ.เมือง จ.นนทบุรี" autocomplete="street-address">
-              <p class="est-error" id="leadError" role="alert" hidden>กรุณากรอกชื่อ เบอร์โทร และสถานที่ติดตั้งให้ครบ</p>
-              <button type="submit" class="btn btn-accent">ดูราคาประเมิน</button>
-              <small>ข้อมูลอยู่ในเครื่องคุณเท่านั้น ใช้พิมพ์ลงใบเสนอราคา</small>
-            </form>
-
             <details class="est-items" id="estItems" hidden>
-              <summary>ดูรายการและราคา</summary>
+              <summary>ดูรายการแผ่นและอุปกรณ์</summary>
               <ul id="estItemsList"></ul>
-              <button type="button" id="editLead">แก้ไขชื่อ / ที่อยู่</button>
             </details>
 
             <div class="result-actions" id="estActions">
-              <button type="button" class="btn btn-accent" id="quoteBtn">สร้างใบเสนอราคา</button>
+              <a href="tel:0814921600" class="btn btn-accent">โทรถามราคา 081-492-1600</a>
+              <a href="https://lin.ee/vpOLbAx" target="_blank" rel="noopener noreferrer" class="btn btn-line">ถามราคาทาง LINE</a>
               <button type="button" class="btn btn-outline-light" id="copySpecBtn">คัดลอกสรุป</button>
-              <a href="https://lin.ee/vpOLbAx" target="_blank" rel="noopener noreferrer" class="btn btn-line">LINE @apvcroof</a>
             </div>
-            <p class="est-terms" id="estTerms"></p>
+            <p class="est-terms">จำนวนเป็นค่าประเมินเบื้องต้น ราคาขึ้นอยู่กับรุ่น สี และหน้างาน คัดลอกสรุปแล้วส่งทาง LINE ได้</p>
           </div>
         </div>
-
-        <dialog class="quote-dialog" id="quoteDialog" aria-label="ใบเสนอราคาเบื้องต้น">
-          <img id="quoteImg" alt="ใบเสนอราคาเบื้องต้น">
-          <div class="quote-dialog-bar">
-            <a class="btn btn-accent" id="quoteDownload" download="ใบเสนอราคา-หลังคาAPVC.png">บันทึกรูป</a>
-            <button type="button" class="btn btn-outline-dark" id="quoteClose">ปิด</button>
-          </div>
-        </dialog>
       </div>
     </section>
 
@@ -2576,7 +2558,7 @@
     </div>
   </div>
 
-  <script src="estimator.js?v=20261222-44" defer></script>
+  <script src="estimator.js?v=20261222-58" defer></script>
   <script src="app.js?v=20261222-44" defer></script>
 </body>
 </html>
