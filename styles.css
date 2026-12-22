@@ -4273,7 +4273,19 @@ html:has(.product-dialog[open]) { overflow:hidden; }
 @media (min-width: 1025px) {
   .tech-split { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 1.75rem; }
   .structure-proof-grid { grid-template-columns: 1fr; }
+  .tech-left { display: flex; flex-direction: column; gap: 1.15rem; align-self: stretch; }
+  .core-card { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem; padding: 1.1rem 1.35rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .core-card h4 { margin: 0; font-size: 1.22rem; }
+  .core-card p { margin: 0; font-size: 1.06rem; line-height: 1.6; color: var(--ink-secondary); }
+  .core-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .core-compare > div { display: flex; flex-direction: column; padding-bottom: 0.85rem; border: 1px solid #D5DAE1; border-radius: 14px; overflow: hidden; }
+  .core-compare svg { display: block; width: 100%; height: auto; margin-bottom: 0.7rem; background: #EEF0F3; }
+  .core-compare strong, .core-compare span { padding-inline: 0.9rem; }
+  .core-compare strong { font-size: 1.06rem; color: var(--ink); }
+  .core-compare span { font-size: 0.98rem; line-height: 1.5; }
+  .core-card > a { color: #1668B5; font-weight: 600; text-decoration: underline; }
 }
+@media (max-width: 1024px) { .core-card { display: none; } }
 
 /* Chemical-resistant product posters above the industry cards */
 .chem-row { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
