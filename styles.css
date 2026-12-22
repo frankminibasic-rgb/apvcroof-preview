@@ -5708,3 +5708,11 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
   .kn-fade ol { height: 5rem; }
   .kn-fade ol li { font-size: 0.82rem; }
 }
+
+/* what is mixed into the sheet */
+.kn-mix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.kn-mix li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.85rem; align-items: center; padding: 0.8rem 1rem; border: 1px solid #CDD3DA; border-radius: 12px; }
+.kn-mix svg { display: block; width: 2.5rem; height: 2.5rem; padding: 0.5rem; border-radius: 10px; background: #F1F2F4; fill: none; stroke: #3B434C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kn-mix h3 { margin: 0; font: 700 1.02rem/1.4 var(--font-display); color: var(--ink); }
+.kn-mix p { margin: 0.1rem 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink-secondary); }
+@media (max-width: 760px) { .kn-mix { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; } }
