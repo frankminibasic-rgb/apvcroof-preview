@@ -281,10 +281,10 @@
   });
 
   /* Roof model cards: swipe row on phones, with jump buttons kept in step */
-  const modelGrid = document.querySelector('.model-grid');
+  const modelGrid = document.querySelector('[data-model-row]');
   const modelJumps = document.querySelectorAll('.model-jump [data-jump]');
   if (modelGrid && modelJumps.length) {
-    const modelCards = Array.from(modelGrid.querySelectorAll('.model-card'));
+    const modelCards = Array.from(modelGrid.querySelectorAll('.rm-card'));
     const offsetOf = (card) => card.offsetLeft - modelCards[0].offsetLeft;
     modelJumps.forEach((btn) => {
       btn.addEventListener('click', () => {
