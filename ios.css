@@ -319,4 +319,12 @@
   .ios .pp-gallery.is-large { grid-template-columns: 1fr; }
 }
 
+/* steel vs APVC photo (factory-ceiling.html, wall-fence.html) */
+.ios-split { position: relative; }
+.ios-split span { position: absolute; bottom: 0.7rem; left: 0.7rem; padding: 0.15rem 0.75rem; border-radius: 99px; background: rgba(28, 28, 30, 0.78); font-size: 0.95rem; font-weight: 600; color: #FFFFFF; }
+.ios-split span:last-child { right: 0.7rem; left: auto; background: var(--tint); }
+.ios .pp-page .is-even h2 + .ios-icons { margin-top: 0; }
+.ios .pp-uses.is-louver .pp-use > img { aspect-ratio: 520 / 300; }
+@media (min-width: 961px) { .ios .pp-two.is-even > div > .ios-icons { flex: 1; display: flex; flex-direction: column; } .ios .pp-two.is-even > div > .ios-icons li { flex: 1; } }
+
 @media (prefers-reduced-motion: reduce) { .ios .pp-faq-list summary::after, .ios .pp-cta .btn { transition: none; } }
