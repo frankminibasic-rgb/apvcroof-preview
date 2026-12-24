@@ -19,7 +19,7 @@
   <link rel="preload" href="assets/fonts/prompt-600-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/googlesans-var-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=20261223-110">
+  <link rel="stylesheet" href="styles.css?v=20261224-132">
 
   <!-- Structured Data: LocalBusiness, Product & FAQPage (SEO + AI Search Ready) -->
   <script type="application/ld+json">
@@ -741,7 +741,14 @@
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-2.5-3 2.5-5 0-8s2.5-5 0-8M12 20c-2.5-3 2.5-5 0-8s2.5-5 0-8M17 20c-2.5-3 2.5-5 0-8s2.5-5 0-8"/></svg>ไอระเหย</li>
             </ul>
             <p>เรามี<strong>วิศวกรเคมี (Chemical Engineer)</strong> เชี่ยวชาญสารเคมีทุกอุตสาหกรรม ช่วยตรวจสเปกให้เหมาะกับโรงงานของคุณ</p>
-            <p class="chem-ask"><strong>แจ้งข้อมูล 3 อย่างนี้</strong> ชื่อสารเคมี <span class="nowrap">ความเข้มข้น</span> <span class="nowrap">และจุดที่จะมุงหลังคา</span></p>
+            <div class="chem-ask">
+              <strong>แจ้งข้อมูล 3 อย่างนี้</strong>
+              <ol>
+                <li><b>ชื่อสารเคมี</b> <span>เช่น กรดเกลือ โซดาไฟ</span></li>
+                <li><b>ความเข้มข้น</b> <span>เช่น 10% หรือ 35%</span></li>
+                <li><b>จุดที่จะมุงหลังคา</b> <span>เช่น เหนือบ่อชุบ</span></li>
+              </ol>
+            </div>
             <div class="chem-actions">
               <a href="tel:0814921600" class="btn btn-accent">โทร 081-492-1600</a>
               <a href="https://lin.ee/vpOLbAx" target="_blank" rel="noopener noreferrer" class="btn btn-line">ปรึกษาทาง LINE</a>
@@ -786,6 +793,10 @@
                     <span class="m-hide">โปรดระวังสินค้าลอกเลียนแบบที่สูตรการผลิตต่างกันและอายุใช้งานสั้นกว่า</span>
                     ของแท้จากโรงงานต้องมีข้อความสกรีนยี่ห้อ <strong>BESSER ROOF</strong> บนลอนหลังคาทุกแผ่น
                   </p>
+                </div>
+                <div class="cert-row">
+                  <strong>ระบบรับรองคุณภาพ</strong>
+                  <img src="assets/sgs-iso9001-ukas.webp" width="600" height="318" alt="สัญลักษณ์ระบบรับรองคุณภาพ SGS ISO 9001 และ UKAS" loading="lazy">
                 </div>
               </div>
             </div>
@@ -1020,62 +1031,47 @@
               <article class="rm-card" data-model="BMH" aria-labelledby="name-BMH">
                 <div class="rm-photo"><img src="assets/roof-model-1.webp?v=wm2" width="960" height="410" alt="ภาพจำลอง 3 มิติแผ่นหลังคา APVC BESSER รุ่น BMH ลอนสูง 5 สันลอน" loading="lazy"></div>
                 <header class="rm-name"><h4 id="name-BMH">BMH</h4><span>ลอนสูง 5 สันลอน</span><em>แนะนำโรงงาน</em></header>
-                <p class="rm-use">บ้าน โรงงาน และโกดังขนาดใหญ่ที่ต้องการความแข็งแรง<span class="nowrap">และการระบายน้ำที่ดี</span></p>
+                <p class="rm-use">บ้าน โรงงาน โกดังขนาดใหญ่ <span class="nowrap">แข็งแรง</span> <span class="nowrap">ระบายน้ำดี</span></p>
                 <dl class="rm-key">
                   <div><dt>ระยะแปไม่เกิน</dt><dd>60 <small>ซม.</small></dd><dd class="rm-extra">สีขาว 100 ซม.</dd></div>
                   <div><dt>กว้างหลังซ้อนทับ</dt><dd>1.00 <small>ม.</small></dd></div>
-                </dl>
-                <dl class="rm-spec">
-                  <div><dt>ความสูงลอน</dt><dd>35 มม.</dd></div>
-                  <div><dt>ความกว้างแผ่น</dt><dd>1.075 ม.</dd></div>
-                  <div><dt>น้ำหนัก</dt><dd>3.5–4.2 กก.</dd></div>
                 </dl>
                 <figure class="rm-colors">
                   <img src="assets/colors-bmh.webp?v=wm2" width="279" height="125" alt="แผ่นจริง 5 สี หลังคา APVC รุ่น BMH" loading="lazy">
                   <figcaption><strong>5 สี</strong> ขาว เทาอลูซิงค์ เขียว น้ำเงิน <span class="nowrap">ใสขุ่น</span></figcaption>
                 </figure>
                 <a class="btn rm-calc" href="#estimator" data-calc="BMH">คำนวณแผ่น BMH</a>
-                <details><summary>สีและความยาวมาตรฐาน (ม.)</summary><ul><li><strong><i style="background:#FFFFFF"></i>ขาว <small>WH-01</small></strong><span>2.15, 2.65, 3.15, 4.30, 5.30, 6.30</span></li><li><strong><i style="background:#A8B0BC"></i>เทาอลูซิงค์ <small>GR-01</small></strong><span>2.15, 2.65, 3.15, 4.30, 5.30, 6.30</span></li><li><strong><i style="background:#728E73"></i>เขียว <small>GN-01</small></strong><span>2.15, 3.15, 4.30, 6.30</span></li><li><strong><i style="background:#115D9C"></i>น้ำเงิน <small>BL-01</small></strong><span>2.15, 3.15, 4.30, 6.30</span></li><li><strong><i style="background:#D9E8F7"></i>ใสขุ่นโปร่งแสง <small>CR-01</small></strong><span>2.15, 3.15, 4.30, 6.30</span></li></ul></details>
+                <details><summary>ดูสเปก สี และความยาว</summary><dl class="rm-spec"><div><dt>ความสูงลอน</dt><dd>35 มม.</dd></div><div><dt>ความกว้างแผ่น</dt><dd>1.075 ม.</dd></div><div><dt>น้ำหนัก</dt><dd>3.5–4.2 กก.</dd></div></dl><p class="rm-len">ความยาวมาตรฐาน (เมตร)</p><ul><li><strong><i style="background:#FFFFFF"></i>ขาว <small>WH-01</small></strong><span>2.15, 2.65, 3.15, 4.30, 5.30, 6.30</span></li><li><strong><i style="background:#A8B0BC"></i>เทาอลูซิงค์ <small>GR-01</small></strong><span>2.15, 2.65, 3.15, 4.30, 5.30, 6.30</span></li><li><strong><i style="background:#728E73"></i>เขียว <small>GN-01</small></strong><span>2.15, 3.15, 4.30, 6.30</span></li><li><strong><i style="background:#115D9C"></i>น้ำเงิน <small>BL-01</small></strong><span>2.15, 3.15, 4.30, 6.30</span></li><li><strong><i style="background:#D9E8F7"></i>ใสขุ่นโปร่งแสง <small>CR-01</small></strong><span>2.15, 3.15, 4.30, 6.30</span></li></ul></details>
               </article>
               <article class="rm-card" data-model="BML" aria-labelledby="name-BML">
                 <div class="rm-photo"><img src="assets/roof-model-2.webp?v=wm2" width="960" height="410" alt="ภาพจำลอง 3 มิติแผ่นหลังคา APVC BESSER รุ่น BML ลอนต่ำ 6 สันลอน" loading="lazy"></div>
                 <header class="rm-name"><h4 id="name-BML">BML</h4><span>ลอนต่ำ 6 สันลอน</span></header>
-                <p class="rm-use">กันสาด โรงจอดรถ โรงงาน ฝ้า ผนัง ส่วนต่อเติม และหลังคาโค้ง <span class="nowrap">พื้นที่ไม่เกิน 50 ตร.ม.</span></p>
+                <p class="rm-use">กันสาด โรงจอดรถ ฝ้า ผนัง หลังคาโค้ง <span class="nowrap">พื้นที่ไม่เกิน 50 ตร.ม.</span></p>
                 <dl class="rm-key">
                   <div><dt>ระยะแปไม่เกิน</dt><dd>40 <small>ซม.</small></dd></div>
                   <div><dt>กว้างหลังซ้อนทับ</dt><dd>1.05 <small>ม.</small></dd></div>
-                </dl>
-                <dl class="rm-spec">
-                  <div><dt>ความสูงลอน</dt><dd>25 มม.</dd></div>
-                  <div><dt>ความกว้างแผ่น</dt><dd>1.13 ม.</dd></div>
-                  <div><dt>น้ำหนัก</dt><dd>2.8–3.2 กก.</dd></div>
                 </dl>
                 <figure class="rm-colors">
                   <img src="assets/colors-bml.webp?v=wm2" width="292" height="116" alt="แผ่นจริง 3 สี หลังคา APVC รุ่น BML" loading="lazy">
                   <figcaption><strong>3 สี</strong> ขาว เทา ใสขุ่น</figcaption>
                 </figure>
                 <a class="btn rm-calc" href="#estimator" data-calc="BML">คำนวณแผ่น BML</a>
-                <details><summary>สีและความยาวมาตรฐาน (ม.)</summary><ul><li><strong><i style="background:#FFFFFF"></i>ขาว <small>WH-02</small></strong><span>2.15, 2.65, 3.15, 4.30, 5.30, 6.30</span></li><li><strong><i style="background:#A8B0BC"></i>เทา <small>GR-02</small></strong><span>2.15, 2.65, 3.15, 4.30, 5.30, 6.30</span></li><li><strong><i style="background:#D9E8F7"></i>ใสขุ่นโปร่งแสง <small>CR-02</small></strong><span>2.10, 3.15, 6.30</span></li></ul></details>
+                <details><summary>ดูสเปก สี และความยาว</summary><dl class="rm-spec"><div><dt>ความสูงลอน</dt><dd>25 มม.</dd></div><div><dt>ความกว้างแผ่น</dt><dd>1.13 ม.</dd></div><div><dt>น้ำหนัก</dt><dd>2.8–3.2 กก.</dd></div></dl><p class="rm-len">ความยาวมาตรฐาน (เมตร)</p><ul><li><strong><i style="background:#FFFFFF"></i>ขาว <small>WH-02</small></strong><span>2.15, 2.65, 3.15, 4.30, 5.30, 6.30</span></li><li><strong><i style="background:#A8B0BC"></i>เทา <small>GR-02</small></strong><span>2.15, 2.65, 3.15, 4.30, 5.30, 6.30</span></li><li><strong><i style="background:#D9E8F7"></i>ใสขุ่นโปร่งแสง <small>CR-02</small></strong><span>2.10, 3.15, 6.30</span></li></ul></details>
               </article>
               <article class="rm-card" data-model="BM760" aria-labelledby="name-BM760">
                 <div class="rm-photo"><img src="assets/roof-model-3.webp?v=wm2" width="960" height="410" alt="ภาพจำลอง 3 มิติแผ่นหลังคา APVC BESSER รุ่น BM760 ลอนเมทัลชีท 5 สันลอน" loading="lazy"></div>
                 <header class="rm-name"><h4 id="name-BM760">BM760</h4><span>ลอนเมทัลชีท 5 สันลอน</span></header>
-                <p class="rm-use">งานเปลี่ยนหลังคาเมทัลชีทเพื่อลดปัญหาร้อน เสียงดัง และสนิม ลอนเดียวกันแต่ระยะแปต่างกัน</p>
+                <p class="rm-use">แทนเมทัลชีทเดิม ลอนเดียวกัน <span class="nowrap">แต่ระยะแปต่างกัน</span></p>
                 <dl class="rm-key">
                   <div><dt>ระยะแปไม่เกิน</dt><dd>40 <small>ซม.</small></dd></div>
                   <div><dt>กว้างหลังซ้อนทับ</dt><dd>76 <small>ซม.</small></dd></div>
-                </dl>
-                <dl class="rm-spec">
-                  <div><dt>ความสูงลอน</dt><dd>เท่ากับเมทัลชีท</dd></div>
-                  <div><dt>ความกว้างแผ่น</dt><dd>83 ซม.</dd></div>
-                  <div><dt>น้ำหนัก</dt><dd>2.5 กก.</dd></div>
                 </dl>
                 <figure class="rm-colors">
                   <img src="assets/colors-bm760.webp?v=wm2" width="280" height="106" alt="แผ่นจริง 2 สี หลังคา APVC รุ่น BM760" loading="lazy">
                   <figcaption><strong>2 สี</strong> ขาว เทา</figcaption>
                 </figure>
                 <a class="btn rm-calc" href="#estimator" data-calc="BM760">คำนวณแผ่น BM760</a>
-                <details><summary>สีและความยาวมาตรฐาน (ม.)</summary><ul><li><strong><i style="background:#FFFFFF"></i>ขาว <small>WH-03</small></strong><span>4.30, 5.30, 6.30</span></li><li><strong><i style="background:#A8B0BC"></i>เทา <small>GR-03</small></strong><span>4.30, 5.30, 6.30</span></li></ul></details>
+                <details><summary>ดูสเปก สี และความยาว</summary><dl class="rm-spec"><div><dt>ความสูงลอน</dt><dd>เท่ากับเมทัลชีท</dd></div><div><dt>ความกว้างแผ่น</dt><dd>83 ซม.</dd></div><div><dt>น้ำหนัก</dt><dd>2.5 กก.</dd></div></dl><p class="rm-len">ความยาวมาตรฐาน (เมตร)</p><ul><li><strong><i style="background:#FFFFFF"></i>ขาว <small>WH-03</small></strong><span>4.30, 5.30, 6.30</span></li><li><strong><i style="background:#A8B0BC"></i>เทา <small>GR-03</small></strong><span>4.30, 5.30, 6.30</span></li></ul></details>
               </article>
             </div>
             <div class="rm-why">
@@ -1869,13 +1865,23 @@
 
             <div class="result-actions" id="estActions">
               <a href="tel:0814921600" class="btn btn-accent">โทรถามราคา 081-492-1600</a>
+              <button type="button" class="btn est-toggle" aria-expanded="false" aria-controls="linePanel">ถามทาง LINE</button>
+              <button type="button" class="btn est-toggle" id="callToggle" aria-expanded="false" aria-controls="callForm" hidden>ฝากเบอร์</button>
             </div>
 
-            <div class="est-line">
-              <h3>หรือถามราคาทาง LINE</h3>
+            <form class="est-call" id="callForm" novalidate hidden>
+              <input type="text" id="callName" maxlength="60" autocomplete="name" placeholder="ชื่อ" aria-label="ชื่อ">
+              <input type="tel" id="callPhone" maxlength="20" autocomplete="tel" inputmode="tel" required placeholder="เบอร์โทร" aria-label="เบอร์โทร" aria-describedby="callStatus">
+              <button type="submit" class="btn" id="callBtn">ส่ง</button>
+              <input class="est-call-trap" type="text" id="callSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="est-call-note">ใช้เบอร์นี้เพื่อติดต่อกลับเรื่องหลังคาเท่านั้น</p>
+              <p class="est-call-status" id="callStatus" role="status"></p>
+            </form>
+
+            <div class="est-line" id="linePanel" hidden>
               <ol class="est-steps">
-                <li><span>คัดลอกขนาดและจำนวนแผ่น</span><button type="button" class="btn btn-outline-light" id="copySpecBtn">คัดลอกสรุป</button></li>
-                <li><span>เปิด LINE วางในแชต แล้วกดส่ง</span><a href="https://lin.ee/vpOLbAx" target="_blank" rel="noopener noreferrer" class="btn btn-line">เปิด LINE</a></li>
+                <li><span>คัดลอก<wbr>ขนาดงาน</span><button type="button" class="btn btn-outline-light" id="copySpecBtn">คัดลอกสรุป</button></li>
+                <li><span>วางในแชต<wbr>แล้วกดส่ง</span><a href="https://lin.ee/vpOLbAx" target="_blank" rel="noopener noreferrer" class="btn btn-line">เปิด LINE</a></li>
                 <li><span>รอทีมงานแจ้งราคากลับ</span></li>
               </ol>
             </div>
@@ -2374,7 +2380,7 @@
     </div>
   </div>
 
-  <script src="estimator.js?v=20261223-63" defer></script>
+  <script src="estimator.js?v=20261224-65" defer></script>
   <script src="app.js?v=20261223-45" defer></script>
 </body>
 </html>

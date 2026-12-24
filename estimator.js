@@ -7,6 +7,7 @@
   const STOCK_THICKNESS = '2.0';   // ความหนาที่มีสต็อก
   const MADE_TO_ORDER_MIN = 1000;  // หนา 2.5 และ 3.0 มม. สั่งผลิตเท่านั้น ขั้นต่ำ (ตร.ม.)
   const PROJECT_MIN = 1000;        // งานตั้งแต่กี่ ตร.ม. ให้สอบถามราคาโครงการ
+  const CALLBACK_URL = '';         // ลิงก์ Google Apps Script ที่รับชื่อและเบอร์ลูกค้า (ลงท้าย /exec)
   // min = ขั้นต่ำสั่งผลิต (ตร.ม.)
   const MODELS = {
     BML: { name: 'BML ลอนต่ำ', wFull: 1.13, wEff: 1.05, span: '40 ซม.', colors: [
@@ -232,11 +233,9 @@
 
   /* ---------- คัดลอกสรุป ---------- */
   const sizeText = r => `กว้าง ${m2(r.W)} × ยาว ${m2(r.L)} ม.` + (r.hip ? ` · ด้านสกัด ${m2(r.D)} ม.` : r.faces > 1 ? ` · ${r.faces} ผืน` : '');
-  $('copySpecBtn').addEventListener('click', async () => {
-    const r = current;
-    if (!r) return;
+  function summaryText(r) {
     const pill = document.querySelector('.job-pill[aria-pressed="true"] strong');
-    const text = [`สอบถามราคา${r.project ? 'โครงการ ' : ''}หลังคา APVC ตราเบสเซอร์`,
+    return [`สอบถามราคา${r.project ? 'โครงการ ' : ''}หลังคา APVC ตราเบสเซอร์`,
       `หน้างาน: ${pill ? pill.textContent : '-'} · ${r.shape.name}`,
       `ขนาด: ${sizeText(r)} (${sqm(r.area)} ตร.ม.)`,
       `รุ่น: ${r.m.name} หนา ${r.thick} มม. · สี${r.c.name} · ยาว ${m2(r.len)} ม. · ${r.sheets} แผ่น`,
@@ -244,6 +243,10 @@
       'อุปกรณ์ครอบ: ' + (r.covers ? 'รวม' : 'ไม่รวม'),
       ...r.items.slice(1).map(i => `- ${i.n} (${i.d})`)
     ].join('\n');
+  }
+  $('copySpecBtn').addEventListener('click', async () => {
+    if (!current) return;
+    const text = summaryText(current);
     const btn = $('copySpecBtn');
     try {
       await navigator.clipboard.writeText(text);
@@ -251,6 +254,52 @@
     } catch {
       window.prompt('คัดลอกข้อความนี้เพื่อส่งทาง LINE @apvcroof', text);
     }
+  });
+
+  /* ---------- ให้ทีมงานโทรกลับ ---------- */
+  // ยังไม่มีลิงก์รับข้อมูล = ซ่อนฟอร์มบนเว็บจริง (เห็นเฉพาะตอนเปิดดูในเครื่อง)
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  $('callToggle').hidden = !CALLBACK_URL && !isLocal;
+  const toggles = document.querySelectorAll('.est-toggle');
+  toggles.forEach(toggle => toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggles.forEach(t => {
+      const show = open && t === toggle;
+      t.setAttribute('aria-expanded', String(show));
+      $(t.getAttribute('aria-controls')).hidden = !show;
+    });
+  }));
+  $('callForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const btn = $('callBtn');
+    const status = $('callStatus');
+    const input = $('callPhone');
+    const phone = input.value.replace(/[^\d+]/g, '').replace(/^(\+66|66(?=\d{8,9}$))0?/, '0');
+    const valid = /^0\d{8,9}$/.test(phone);
+    input.setAttribute('aria-invalid', String(!valid));
+    if (!valid) {
+      status.textContent = 'กรุณาตรวจเบอร์โทร ต้องมี 9–10 ตัวเลข เช่น 0812345678';
+      input.focus();
+      return;
+    }
+    if (!CALLBACK_URL) {
+      status.textContent = 'ตัวอย่างในเครื่อง: เบอร์ถูกต้อง แต่ยังไม่ได้เชื่อม Google Sheet จึงยังไม่ได้ส่ง';
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = 'กำลังส่ง...';
+    try {
+      const response = await fetch(CALLBACK_URL, { method: 'POST', signal: AbortSignal.timeout(25000),
+        body: new URLSearchParams({ name: $('callName').value.trim(), phone, website: $('callSite').value,
+          summary: current ? summaryText(current) : 'ลูกค้ายังไม่ได้กรอกขนาดหลังคา' }) });
+      const result = await response.json();
+      if (!result.ok) throw new Error('rejected');
+      $('callForm').reset();
+      status.textContent = `ได้รับเบอร์ ${phone} แล้ว ทีมงานจะติดต่อกลับ`;
+    } catch {
+      status.textContent = 'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือโทร 081-492-1600';
+    }
+    btn.disabled = false;
   });
 
   /* ---------- เหตุการณ์ ---------- */
