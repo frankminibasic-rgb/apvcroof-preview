@@ -8,8 +8,19 @@
   more.type = 'button'; more.className = 'pj-more';
   var list = document.querySelector('.pj-list');
   list.parentNode.insertBefore(more, list.nextSibling);
+  /* before/after cards take two places: fill 12 places (three full rows on wide screens) */
+  if (list.classList.contains('is-pairs')) FIRST = 0;
+  if (list.classList.contains('is-big')) FIRST = cards.length; /* few large cards: show them all */
+  var fit = function (shown) {
+    for (var n = 0, used = 0; n < shown.length; n++) {
+      used += shown[n].classList.contains('is-pair') ? 2 : 1;
+      if (used > 12) break;
+    }
+    return n;
+  }, pairs = !FIRST;
   var lay = function (shown, all) {
     current = shown;
+    if (pairs) FIRST = fit(shown);
     cards.forEach(function (c) { var i = shown.indexOf(c); c.hidden = i < 0 || (!all && i >= FIRST); });
     more.hidden = all || shown.length <= FIRST;
     more.textContent = 'ดูผลงานเพิ่มอีก ' + (shown.length - FIRST) + ' งาน';
@@ -89,7 +100,7 @@
         set = links; show(i); dlg.showModal();
       });
     });
-    if (links.length > 1) {
+    if (links.length > (card.classList.contains('is-pair') ? 2 : 1)) {
       var all = document.createElement('button');
       all.type = 'button'; all.className = 'pj-all';
       all.textContent = 'ดู ' + links.length + ' รูป';

@@ -5873,6 +5873,36 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
   .fr-page .is-small .pj-head p { font-size: 0.85rem; line-height: 1.45; }
   .fr-page .is-small .pj-all { top: 0.5rem; right: 0.5rem; min-height: 30px; padding: 0 0.65rem; font-size: 0.78rem; }
 }
+/* before and after photos side by side in one card (roof-installation.html) */
+.fr-page .pj-list.is-pairs { grid-auto-flow: dense; }
+.fr-page .is-pairs .pj.is-pair { grid-column: span 2; }
+.fr-page .pj.is-pair .pj-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+.fr-page .pj.is-pair .pj-photos a:nth-child(2) { display: block; }
+.fr-page .is-pairs .pj .pj-photos a { aspect-ratio: 4 / 3; }
+.fr-page .is-pair .pj-tag { left: 0.6rem; top: 0.6rem; padding: 0.2rem 0.8rem; font-size: 0.95rem; }
+@media (max-width: 760px) {
+  .fr-page .pj-list.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fr-page .is-pair .pj-head { padding: 0.65rem 0.8rem 0.8rem; }
+  .fr-page .is-pair .pj-head h3 { font-size: 1.05rem; }
+  .fr-page .is-pair .pj-head p { display: block; }
+  .fr-page .is-pair .pj-tag { left: 0.45rem; top: 0.45rem; font-size: 0.88rem; }
+}
+/* large photos, one short line of text (factory-roof.html) */
+.fr-page .is-big .pj.is-pair { grid-column: 1 / -1; }
+.fr-page .is-big .pj .pj-photos a { aspect-ratio: 1; }
+.fr-page .is-big .pj.is-pair .pj-photos a { aspect-ratio: 3 / 2; }
+.fr-page .is-big .pj-head { padding: 0.65rem 0.9rem 0.75rem; }
+.fr-page .is-big .pj-head h3 { font-size: 1.02rem; }
+.fr-page .is-big .pj-head p { margin: 0; font-size: 0.9rem; line-height: 1.45; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .fr-page .pj-list.is-big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fr-page .is-big .pj .pj-photos a { aspect-ratio: 6 / 5; }
+}
+@media (max-width: 640px) {
+  .fr-page .is-big .pj.is-pair .pj-photos a { aspect-ratio: 1; }
+  .fr-page .is-big .pj-head { padding: 0.55rem 0.7rem 0.65rem; }
+  .fr-page .is-big .pj-head h3 { font-size: 0.95rem; }
+}
 /* upright photos: show the whole picture */
 .fr-page .pj-view .pj-thumbs.is-tall button { aspect-ratio: 3 / 4; }
 @media (min-width: 1001px) {
