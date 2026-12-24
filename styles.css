@@ -5958,7 +5958,7 @@ a.product-open, a.product-open:hover, a.product-open:focus-visible { text-decora
 .kn-fade .is-white { box-shadow: 0 0 0 1px #C3CFDB; background: linear-gradient(90deg, #FFFFFF 10%, #F8FAFB 30%, #F3F5F6 50%, #F1F1EE 70%, #F3F0E5 95%); }
 .kn-fade .is-white li { color: #33475C; background-image: linear-gradient(90deg, transparent 62%, rgba(60, 90, 120, 0.1) 62% 72%, transparent 72% 90%, rgba(60, 90, 120, 0.22) 90%); }
 .kn-fade ol .is-end { background: #DDE4EC; color: #4A5B6E; font-weight: 400; }
-.kn-fade + .fr-small { margin-top: 1rem; }
+.fr-page .kn-fade + .fr-small { max-width: none; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #C9D3DE; }
 @media (max-width: 760px) {
   .kn-fade > li { grid-template-columns: minmax(0, 1fr); }
   .kn-fade ol { height: 5rem; }
