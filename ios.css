@@ -339,18 +339,39 @@
 .wp-pick img.is-wide { object-fit: contain; }
 .wp-pick b { display: block; font: 600 1.12rem/1.45 var(--font-display); color: var(--ink); }
 
-.wp-ba, .wp-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
-.wp-items { align-items: start; }
-.wp-ba figure { margin: 0; }
-.wp-ba .ios-split { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-.wp-ba img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.wp-ba figcaption { padding: 0.8rem 1.25rem 0.9rem; font: 600 1.08rem/1.45 var(--font-display); color: var(--ink); }
+@media (min-width: 961px) {
+  .ios .wp-top { align-items: stretch; }
+  .wp-top > div:first-child { display: flex; }
+  .wp-top .pp-media { flex: 1; display: flex; flex-direction: column; }
+  .ios .wp-top .pp-media img { flex: 1; height: 0; min-height: 0; aspect-ratio: auto; }
+}
+@media (max-width: 960px) { .ios .wp-top .pp-media img { aspect-ratio: 16 / 9; } }
 
-.wp-item { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r); background: var(--cell); scroll-margin-top: 90px; }
-.wp-item > img { display: block; width: 100%; height: auto; aspect-ratio: 1110 / 600; object-fit: cover; background: #E9F1FA; }
-.ios .pp-page .wp-item h3 { margin: 0; padding: 1rem 1.25rem 0; font-size: 1.3rem; line-height: 1.4; color: var(--ink); }
-.ios .pp-page .wp-item > p { max-width: none; margin: 0; padding: 0.15rem 1.25rem 0.8rem; font-size: 1.02rem; line-height: 1.55; color: var(--ink-secondary); }
-.wp-item .ios-rows { margin-top: auto; border-radius: 0; }
+/* one block per product: spec card, then only that product's photos */
+.wp-prod { scroll-margin-top: 90px; }
+.wp-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 0.8rem; overflow: hidden; border-radius: var(--r); background: #E9F2F8; }
+.wp-item > img { display: block; align-self: center; width: 100%; height: 100%; min-height: 230px; max-height: 330px; object-fit: cover; background: #E9F2F8; }
+#tpo .wp-item > img, #hybrid .wp-item > img { object-fit: contain; }
+.wp-item > div { display: flex; flex-direction: column; justify-content: center; background: var(--cell); }
+.ios .pp-page .wp-item p { max-width: none; margin: 0; padding: 1rem 1.25rem 0.8rem; font-size: 1.08rem; font-weight: 500; line-height: 1.55; color: var(--ink); }
+.wp-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
+.wp-shots.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wp-shots figure { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border-radius: 16px; background: var(--cell); }
+.wp-shots figure > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.wp-shots .ios-split { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.wp-shots .ios-split img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 9; object-fit: cover; }
+.wp-shots.is-three figure > img { aspect-ratio: 4 / 3; }
+.wp-shots.is-three .ios-split { aspect-ratio: 4 / 3; }
+.wp-shots.is-three .ios-split img { height: 100%; min-height: 0; aspect-ratio: auto; }
+.wp-shots figcaption { padding: 0.5rem 0.6rem 0.6rem; text-align: center; font: 600 1.04rem/1.4 var(--font-display); color: var(--ink); }
+.wp-shots.has-video { grid-template-columns: repeat(3, minmax(0, 1fr)) 230px; }
+.wp-shots.has-video .wp-video { grid-column: 4; grid-row: 1 / 3; }
+.wp-shots.has-video figure > img { aspect-ratio: 4 / 3; }
+.wp-video { position: relative; background: #1C1C1E; }
+.wp-shots .wp-video { background: #1C1C1E; }
+.wp-video video { display: block; flex: 1; width: 100%; height: 0; min-height: 0; object-fit: cover; }
+.wp-shots .wp-video figcaption { position: absolute; top: 0.7rem; left: 0.7rem; padding: 0.15rem 0.75rem; border-radius: 99px; background: rgba(28, 28, 30, 0.78); font-size: 0.95rem; color: #FFFFFF; pointer-events: none; }
+.wp-item .ios-rows { border-radius: 0; }
 .wp-item .ios-rows > div { min-height: 46px; }
 .wp-item .ios-rows > div:first-child::before { content: ""; position: absolute; top: 0; right: 0; left: 1.25rem; height: 1px; background: var(--hair); }
 .wp-item .ios-rows dd { font-weight: 500; color: var(--ink); }
@@ -367,26 +388,67 @@
 .ios .pp-page .wp-tech .ios-vs th:last-child { color: var(--ink); }
 .ios .pp-page .wp-tech p { max-width: none; margin: 0; padding: 0.9rem 1.25rem 1.1rem; border-top: 1px solid var(--hair); font-size: 0.98rem; line-height: 1.6; color: var(--ink-secondary); }
 
-.wp-clear { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) 253px; gap: 0.8rem; margin-top: 0.8rem; height: 450px; }
-.wp-clear figure { position: relative; min-height: 0; margin: 0; overflow: hidden; border-radius: var(--r); background: #1C1C1E; }
-.wp-clear figure img, .wp-clear video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wp-clear figcaption { position: absolute; top: 0.7rem; left: 0.7rem; padding: 0.15rem 0.75rem; border-radius: 99px; background: rgba(28, 28, 30, 0.78); font-size: 0.95rem; font-weight: 600; color: #FFFFFF; pointer-events: none; }
-.wp-clear .ios-icons { display: flex; flex-direction: column; }
-.wp-clear .ios-icons li { flex: 1; }
-@media (max-width: 960px) {
-  .wp-clear { grid-template-columns: 1fr 1fr; height: auto; }
-  .wp-clear .ios-icons { grid-column: 1 / -1; }
-  .wp-clear figure { aspect-ratio: 9 / 16; max-height: 560px; }
-  .wp-clear figure { width: 100%; }
+@media (max-width: 720px) {
+  .wp-item { grid-template-columns: 1fr; }
+  .wp-item > img { height: auto; min-height: 0; aspect-ratio: 1110 / 600; }
+  .wp-shots, .wp-shots.is-three, .wp-shots.has-video { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .wp-shots figure > img { aspect-ratio: 4 / 3; }
+  .wp-shots figure:has(.ios-split), .wp-shots.has-video .wp-video { grid-column: 1 / -1; grid-row: auto; }
+  .wp-shots.is-three .ios-split { aspect-ratio: 16 / 9; }
+  .wp-video video { flex: none; height: auto; max-height: 440px; aspect-ratio: 9 / 16; object-fit: contain; }
+  .wp-shots figcaption { font-size: 0.98rem; }
 }
 @media (max-width: 640px) {
-  .wp-ba, .wp-items { grid-template-columns: 1fr; }
   .ios .pp-page .wp-pick a { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 0.8rem; padding: 0.6rem 1rem; font-size: 0.96rem; }
   .ios .pp-page .wp-pick h2 { padding: 1rem 1rem 0.5rem; font-size: 1.35rem; }
   .wp-pick img { width: 76px; height: 64px; }
   .wp-pick b { font-size: 1.05rem; }
   .wp-tech .ios-vs tbody th { padding-right: 0; font-size: 0.88rem; }
-  .ios .pp-page .wp-item h3, .ios .pp-page .wp-item > p, .wp-item summary, .wp-tech summary { padding-right: 1rem; padding-left: 1rem; }
+  .ios .pp-page .wp-item p, .wp-item summary, .wp-tech summary { padding-right: 1rem; padding-left: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { .ios .pp-faq-list summary::after, .ios .pp-cta .btn { transition: none; } }
+
+/* accessories.html: one card per part, then a small strip of roof shapes with numbered spots */
+.ios .pp-page .ac-roofs h2 { margin: 0; font-size: 1.2rem; }
+.ios .pp-page .ac-roofs > ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.ios .pp-page .ac-roofs > ul > li { margin: 0; padding: 0 0 0.6rem; overflow: hidden; border-radius: 14px; background: #FDFDFD; }
+.ac-draw { position: relative; }
+.ac-draw img { display: block; width: 100%; height: auto; }
+.ac-draw i { position: absolute; display: grid; place-items: center; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #1370C8; font: 700 0.72rem/1 var(--font-display); color: #FFFFFF; }
+.ios .pp-page .ac-roofs h3 { margin: 0; padding: 0.4rem 0.7rem 0.1rem; font-size: 1rem; line-height: 1.4; color: var(--ink); }
+.ios .pp-page .ac-roofs ol { margin: 0; padding: 0 0.7rem; list-style: none; counter-reset: ac; }
+.ios .pp-page .ac-roofs ol li { display: flex; align-items: center; gap: 0.35rem; margin: 0; font-size: 0.92rem; line-height: 1.4; white-space: nowrap; color: var(--ink); counter-increment: ac; }
+.ac-roofs ol li::before { content: counter(ac); flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #1370C8; font: 700 0.72rem/1 var(--font-display); color: #FFFFFF; }
+.ios .pp-page .ac-roofs ol a { padding: 0.15rem 0; color: var(--tint); text-decoration: none; }
+.ios .pp-page .ac-roofs ol a:hover { text-decoration: underline; }
+.ios .pp-page .ac-note { max-width: none; margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--ink-secondary); }
+.ac-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
+.ac-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r); background: var(--cell); scroll-margin-top: 90px; }
+.ac-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.ac-pics img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #E9F2F8; }
+.ac-dim { position: relative; display: block; min-width: 0; }
+.ac-dim svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ac-dim path { fill: none; stroke: #0E3A78; stroke-width: 4; }
+.ac-dim text { fill: #0E3A78; stroke: #E9F2F8; stroke-width: 9; stroke-linejoin: round; paint-order: stroke; font: 700 40px/1 var(--font-display); }
+.ac-pics.is-one { grid-template-columns: 1fr; }
+.ac-pics.is-one img { aspect-ratio: 8 / 3; object-fit: contain; }
+.ios .pp-page .ac-card h3 { margin: 0; padding: 0.9rem 1.25rem 0; font-size: 1.25rem; line-height: 1.4; color: var(--ink); }
+.ios .pp-page .ac-card p { max-width: none; margin: 0; padding: 0.1rem 1.25rem 0.7rem; font-size: 1.02rem; line-height: 1.5; color: var(--ink-secondary); }
+.ac-card .ios-rows { border-radius: 0; }
+.ac-card .ios-rows > div { min-height: 44px; }
+.ac-card .ios-rows > div:first-child::before { content: ""; position: absolute; top: 0; right: 0; left: 1.25rem; height: 1px; background: var(--hair); }
+.ac-card .ios-rows dt { font-weight: 400; color: var(--ink-secondary); }
+.ac-card .ios-rows dd { font-weight: 500; color: var(--ink); }
+.ac-card .ios-rows .ac-price dd { font-weight: 700; color: #0E3A78; }
+.ios .pp-page .ac-price-note { max-width: none; margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--ink-secondary); }
+@media (max-width: 960px) {
+  .ios .pp-page .ac-roofs > ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 156px; gap: 0.6rem; margin-right: -1rem; padding: 0 1rem 0 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ac-roofs > ul::-webkit-scrollbar { display: none; }
+  .ac-roofs > ul > li { scroll-snap-align: start; }
+}
+@media (max-width: 720px) {
+  .ac-grid { grid-template-columns: 1fr; }
+  .ios .pp-page .ac-card h3, .ios .pp-page .ac-card p { padding-right: 1rem; padding-left: 1rem; }
+  .ac-card .ios-rows dd { white-space: normal; }
+}

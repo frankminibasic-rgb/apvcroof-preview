@@ -225,39 +225,6 @@
     });
   }
 
-  /* 4b. Mobile Collapsible Louver & Accessory Cards */
-  document.querySelectorAll('.louver-card').forEach((card) => {
-    const triggers = card.querySelectorAll('.louver-media, .louver-head');
-    const head = card.querySelector('.louver-head');
-    const closeBtn = card.querySelector('.louver-close-btn');
-    if (head) {
-      head.setAttribute('role', 'button');
-      head.setAttribute('tabindex', '0');
-      head.setAttribute('aria-expanded', 'false');
-    }
-    const setLouver = (open) => {
-      if (window.innerWidth > 768) return;
-      card.classList.toggle('is-open', open);
-      if (head) head.setAttribute('aria-expanded', String(open));
-    };
-    const toggleLouver = () => setLouver(!card.classList.contains('is-open'));
-    triggers.forEach((el) => el.addEventListener('click', toggleLouver));
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        setLouver(false);
-        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-    }
-    if (head) {
-      head.addEventListener('keydown', (e) => {
-        if ((e.key === 'Enter' || e.key === ' ') && window.innerWidth <= 768) {
-          e.preventDefault();
-          toggleLouver();
-        }
-      });
-    }
-  });
-
   document.querySelectorAll('.acc-card').forEach((card) => {
     const heading = card.querySelector(':scope > h4');
     if (!heading) return;
