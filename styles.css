@@ -1250,7 +1250,7 @@ p:last-child { margin-bottom: 0; }
 .auth-body { padding: 1.2rem 1.35rem; display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; }
 .cert-row { display: flex; align-items: center; gap: 1.1rem; padding-top: 0.9rem; border-top: 1px solid #D5DAE1; }
 .cert-row strong { flex: 1; font-size: 1rem; line-height: 1.4; color: var(--ink); }
-.cert-row img { flex: none; width: auto; height: 38px; }
+.cert-row img { flex: none; width: auto; height: 88px; }
 .auth-body h4 { font-size: 0.98rem; margin-bottom: 0.25rem; }
 .auth-body p { font-size: 0.88rem; color: var(--ink-secondary); }
 
@@ -4238,7 +4238,7 @@ html:has(.product-dialog[open]) { overflow:hidden; }
   .auth-body { padding: 0.75rem 0.85rem; gap: 0.7rem; }
   .cert-row { gap: 0.8rem; }
   .cert-row strong { font-size: 0.92rem; }
-  .cert-row img { height: 36px; }
+  .cert-row img { height: 72px; }
 
   /* Calculator */
   #estimator .form-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem 0.6rem; align-items: end; }
