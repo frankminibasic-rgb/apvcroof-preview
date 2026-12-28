@@ -1,0 +1,36 @@
+/* กล่องแชทตอบอัตโนมัติ ลอยทุกหน้า */
+.bchat, .bchat * { box-sizing: border-box; }
+.bchat { font-family: var(--font-body, 'Google Sans', 'Prompt', sans-serif); color: #1C1C1E; }
+.bchat [hidden] { display: none !important; }
+.bchat button, .bchat textarea { font: inherit; }
+.bchat-open { position: fixed; right: 24px; bottom: 24px; z-index: 96; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0 1.2rem 0 1rem; border: 0; border-radius: 999px; background: #155FAE; color: #FFFFFF; font-weight: 600; font-size: 1rem; cursor: pointer; box-shadow: 0 6px 20px rgba(14, 58, 120, 0.28); }
+.bchat-open:hover { background: #0E3A78; }
+.bchat :focus-visible { outline: 3px solid #7DB9F2; outline-offset: 2px; }
+.bchat-panel { position: fixed; right: 24px; bottom: 24px; z-index: 97; display: flex; flex-direction: column; width: 384px; height: min(620px, calc(100dvh - 110px)); overflow: hidden; border-radius: 20px; background: #FFFFFF; box-shadow: 0 16px 48px rgba(14, 58, 120, 0.3); }
+.bchat-head { display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 0.6rem 0.8rem 1rem; background: #0E3A78; color: #FFFFFF; }
+.bchat-head div { flex: 1; min-width: 0; }
+.bchat-head strong { display: block; font-size: 1.02rem; line-height: 1.35; }
+.bchat-head span { display: block; font-size: 0.82rem; line-height: 1.4; color: #D9E8F7; }
+.bchat-head button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.bchat-head button:hover { background: rgba(255, 255, 255, 0.14); }
+.bchat-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem; background: #F2F5F9; }
+.bchat-msg { max-width: 86%; margin: 0; padding: 0.6rem 0.85rem; border-radius: 16px; font-size: 0.97rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bchat-msg.is-ai { align-self: flex-start; border-bottom-left-radius: 5px; background: #FFFFFF; }
+.bchat-msg.is-me { align-self: flex-end; border-bottom-right-radius: 5px; background: #155FAE; color: #FFFFFF; }
+.bchat-msg a { display: block; margin-top: 0.35rem; padding: 0.3rem 0; color: #155FAE; font-weight: 600; text-decoration: underline; }
+.bchat-asks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.bchat-asks button { min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #A9CBEC; border-radius: 999px; background: #FFFFFF; color: #0E3A78; font-size: 0.92rem; text-align: left; cursor: pointer; }
+.bchat-asks .is-all { border-style: dashed; color: #44505C; }
+.bchat-asks button:hover { background: #E8F2FC; }
+.bchat-human { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.6rem 0.8rem 0; }
+.bchat-human a { display: grid; place-items: center; min-height: 44px; border-radius: 12px; font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.bchat-human .is-line { background: #067A38; color: #FFFFFF; }
+.bchat-human .is-tel { background: #E8F2FC; color: #0E3A78; }
+.bchat-form { display: flex; align-items: flex-end; gap: 0.5rem; padding: 0.6rem 0.8rem 0.8rem; }
+.bchat-form textarea { flex: 1; min-width: 0; height: 46px; max-height: 110px; padding: 0.6rem 0.85rem; border: 1px solid #B9C4D0; border-radius: 14px; background: #FFFFFF; color: inherit; font-size: 1rem; line-height: 1.45; resize: none; }
+.bchat-form button { display: grid; place-items: center; flex: 0 0 46px; height: 46px; border: 0; border-radius: 14px; background: #155FAE; color: #FFFFFF; cursor: pointer; }
+@media (max-width: 720px) {
+  .bchat-open { right: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); min-height: 46px; padding: 0 1rem 0 0.85rem; font-size: 0.94rem; }
+  .bchat-panel { right: 0; bottom: 0; width: 100%; height: min(86dvh, 680px); border-radius: 20px 20px 0 0; }
+  }
+@media print { .bchat { display: none; } }
