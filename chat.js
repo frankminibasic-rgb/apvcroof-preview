@@ -163,13 +163,13 @@
     show(mine);
     fetch('chat-price.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal, body: JSON.stringify({ k: p.key }) })
       .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
-      .then(function (d) { lastGoods = p.goods; return [d.a, p.ask ? priceChips(p.ask) : (d.near || []).map(function (q) { return [q, function () { ask(q); }]; })]; })
+      .then(function (d) { lastGoods = p.goods; return [d.a, d.hide ? [] : p.ask ? priceChips(p.ask) : (d.near || []).map(function (q) { return [q, function () { ask(q); }]; }), d.hide]; })
       .catch(function (e) { return [e === 404 ? 'ยังไม่มีราคาของสีหรือความยาวนี้ในระบบครับ สอบถามทีมงานทาง LINE @apvcroof หรือโทร 081-492-1600' : byId.price.a, []]; })
       .then(function (r) {
         clearTimeout(timer);
         wait.remove();
         say('bot', r[0]);
-        chips(r[1].concat(p.ask ? [allChip] : [['ราคาสินค้าอื่น', function () { ask('ราคา'); }], allChip]));
+        chips(r[1].concat(p.ask || r[2] ? [allChip] : [['ราคาสินค้าอื่น', function () { ask('ราคา'); }], allChip]));
         show(mine);
       });
   }

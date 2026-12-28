@@ -42,5 +42,6 @@ define('BESSER_CHAT', 1);
 $file = __DIR__ . '/chat-prices.php';
 $prices = is_file($file) ? require $file : null;
 if (!is_array($prices)) out(503, ['error' => 'not_configured']);
+if (!isset($prices[$key]) && !empty($prices['range']['hide'])) $key = 'range';
 if (!isset($prices[$key])) out(404, ['error' => 'none']);
 out(200, $prices[$key]);
