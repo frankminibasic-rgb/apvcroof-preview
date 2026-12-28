@@ -10,7 +10,7 @@
   list.parentNode.insertBefore(more, list.nextSibling);
   /* before/after cards take two places: fill 12 places (three full rows on wide screens) */
   if (list.classList.contains('is-pairs')) FIRST = 0;
-  if (list.classList.contains('is-big')) FIRST = cards.length; /* few large cards: show them all */
+  if (list.classList.contains('is-big')) FIRST = Number(window.matchMedia('(min-width: 761px)').matches ? list.dataset.first : list.dataset.firstSmall) || cards.length; /* data-first / data-first-small limit the first view */
   var fit = function (shown) {
     for (var n = 0, used = 0; n < shown.length; n++) {
       used += shown[n].classList.contains('is-pair') ? 2 : 1;
