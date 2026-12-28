@@ -59,30 +59,45 @@
     at = (n + set.length) % set.length;
     img.src = set[at].getAttribute('href');
     img.alt = set[at].dataset.cap;
-    cap.textContent = (set[at].dataset.stage ? set[at].dataset.stage + ' · ' : '') + set[at].dataset.cap + (set.length > 1 ? ' (' + (at + 1) + '/' + set.length + ')' : '');
+    cap.textContent = (set[at].dataset.zone ? set[at].dataset.zone + ' · ' : '') + (set[at].dataset.stage ? set[at].dataset.stage + ' · ' : '') + set[at].dataset.cap + (set.length > 1 ? ' (' + (at + 1) + '/' + set.length + ')' : '');
     dlg.querySelectorAll('[data-go]').forEach(function (b) { b.style.visibility = set.length > 1 ? '' : 'hidden'; });
   };
   /* all photos of one project as small pictures */
   var grid = function (links, title) {
     /* photos marked data-stage are grouped, before-photos first */
-    var stages = ['ก่อนติดตั้ง', 'หลังติดตั้ง'].filter(function (s) { return links.some(function (a) { return a.dataset.stage === s; }); });
-    var boxes = {};
-    set = stages.length ? links.slice().sort(function (a, b) { return stages.indexOf(a.dataset.stage) - stages.indexOf(b.dataset.stage); }) : links;
+    var stages = ['ก่อนติดตั้ง', 'ระหว่างก่อสร้าง', 'ระหว่างติดตั้ง', 'หลังติดตั้ง'].filter(function (s) { return links.some(function (a) { return a.dataset.stage === s; }); });
+    /* data-zone splits one project into parts (e.g. two buildings), finished photos first in each part */
+    var zones = links.map(function (a) { return a.dataset.zone; }).filter(function (z, i, all) { return z && all.indexOf(z) === i; });
+    if (zones.length) stages.reverse();
+    var boxes = {}, key = function (a) { return (a.dataset.zone || '') + '|' + a.dataset.stage; };
+    set = stages.length ? links.slice().sort(function (a, b) {
+      return zones.indexOf(a.dataset.zone) - zones.indexOf(b.dataset.zone) || stages.indexOf(a.dataset.stage) - stages.indexOf(b.dataset.stage);
+    }) : links;
     thumbs.textContent = '';
-    thumbs.classList.toggle('has-stages', stages.length > 0);
+    thumbs.classList.toggle('has-stages', stages.length > 0 && !zones.length);
+    thumbs.classList.toggle('has-zones', zones.length > 0);
     thumbs.classList.toggle('is-tall', links[0].closest('.pj').hasAttribute('data-tall')); /* upright photos shown whole */
-    stages.forEach(function (s) {
-      var box = document.createElement('section'), head = document.createElement('h4');
-      head.textContent = s;
-      boxes[s] = document.createElement('div');
-      box.appendChild(head); box.appendChild(boxes[s]); thumbs.appendChild(box);
+    (zones.length ? zones : ['']).forEach(function (z) {
+      var part = thumbs;
+      if (z) {
+        part = document.createElement('div'); part.className = 'pj-zone';
+        part.appendChild(document.createElement('h4')).textContent = z;
+        thumbs.appendChild(part);
+      }
+      stages.forEach(function (s) {
+        if (z && !links.some(function (a) { return a.dataset.zone === z && a.dataset.stage === s; })) return;
+        var box = document.createElement('section'), head = document.createElement(z ? 'h5' : 'h4');
+        head.textContent = s;
+        boxes[z + '|' + s] = document.createElement('div');
+        box.appendChild(head); box.appendChild(boxes[z + '|' + s]); part.appendChild(box);
+      });
     });
     set.forEach(function (a, i) {
       var b = document.createElement('button'), t = document.createElement('img');
       b.type = 'button'; t.src = a.getAttribute('href'); t.alt = a.dataset.cap;
       b.appendChild(t);
       b.addEventListener('click', function () { show(i); });
-      (boxes[a.dataset.stage] || thumbs).appendChild(b);
+      (boxes[key(a)] || thumbs).appendChild(b);
     });
     dlg.querySelector('h3').textContent = title + ' (' + links.length + ' รูป)';
     dlg.classList.add('is-grid');

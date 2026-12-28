@@ -105,6 +105,27 @@
     ]
   }
   </script>
+  <style>
+    /* works: two wide projects in one row, four small ones in the next */
+    @media (min-width: 641px) { .fr-page .pj-list.is-big { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1100px) {
+      .fr-page .pj-list.is-big { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .fr-page .is-big .pj { grid-column: span 3; }
+      .fr-page .is-big .pj.is-pair { grid-column: span 6; }
+      .fr-page .is-big .pj.is-pair .pj-photos a { aspect-ratio: 1; }
+      .fr-page .is-big .pj:not(.is-pair) .pj-photos a { aspect-ratio: 4 / 3; }
+    }
+    .fr-page .is-top .pj-tag { top: auto; bottom: 0.6rem; }
+    /* pop-up split in two halves, one per building */
+    .fr-page .pj-thumbs.has-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+    .pj-zone { display: grid; gap: 1rem; min-width: 0; }
+    .fr-page .pj-zone > h4 { width: auto; margin: 0; padding: 0.45rem 1rem; border-radius: 12px; background: #1668B5; color: #FFFFFF; font-size: 1.1rem; text-align: center; }
+    .pj-zone h5 { margin: 0 0 0.45rem; color: #0E3A78; font: 600 1rem/1.5 var(--font-display); }
+    .fr-page .pj-thumbs.has-zones section > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .fr-page .pj-view .pj-zone button:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    @media (min-width: 761px) { .fr-page .pj-thumbs.has-stages section:has(button:nth-child(3):last-child) > div { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .fr-page .pj-thumbs.has-zones { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }
+  </style>
 </head>
 <body class="product-page-body">
   <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
@@ -225,7 +246,37 @@
           <h2 id="gallery-title">ผลงานติดตั้งจริง</h2>
           <p class="fr-sub">ตัวอย่างงานบางส่วน แตะที่รูปเพื่อดูภาพใหญ่</p>
           <div class="pj-filter" role="group" aria-label="เลือกประเภทผลงาน" hidden></div>
-          <div class="pj-list is-big" data-first="10" data-first-small="7">
+          <div class="pj-list is-big" data-first="11" data-first-small="8">
+
+            <article class="pj is-full is-pair is-top" data-cat="โรงงาน">
+              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>โรงงานผลิตปุ๋ย</h3><p>ผลิตปุ๋ยอินทรีย์และอินทรีย์เคมี ใช้หลังคา APVC ที่ไม่เป็นสนิม ทั้งโรงงานสร้างใหม่และโรงงานเดิมในเครือ</p></header>
+              <div class="pj-photos">
+                <a href="assets/warehouse-drone-full.webp?v=2" data-zone="สร้างใหม่ทั้งหลัง" data-stage="หลังติดตั้ง" data-cap="หลังคาเสร็จทั้งผืน มุมสูงจากโดรน"><img src="assets/warehouse-drone-full.webp?v=2" width="960" height="540" style="object-position:57% 50%" alt="ภาพโดรนหลังคาโรงปุ๋ย APVC สีขาวผืนยาว สลับแผ่นโปร่งแสงสองแถว" loading="lazy"><span class="pj-tag">สร้างใหม่</span></a>
+                <a href="assets/fertilizer-site-new.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="หลังติดตั้ง" data-cap="หลังคาช่วงใหม่สีขาว เทียบกับหลังคาเดิม"><img src="assets/fertilizer-site-new.webp" width="1400" height="934" style="object-position:44% 50%" alt="ภาพโดรนหลังคาโรงงานปุ๋ย ช่วงที่เปลี่ยนเป็นแผ่นสีขาวเทียบกับหลังคาเดิม" loading="lazy"><span class="pj-tag">เปลี่ยนหลังคา</span></a>
+                <a href="assets/warehouse-outside.jpg" data-zone="สร้างใหม่ทั้งหลัง" data-stage="ระหว่างก่อสร้าง" data-cap="ด้านนอกอาคาร"><img src="assets/warehouse-outside.jpg" width="1400" height="1050" alt="โรงปุ๋ยโครงเหล็กขนาดใหญ่มุงหลังคาแผ่นสีขาว ระหว่างก่อสร้าง" loading="lazy"><span class="pj-tag is-old">ระหว่างสร้าง</span></a>
+                <a href="assets/warehouse-drone-front.webp?v=2" data-zone="สร้างใหม่ทั้งหลัง" data-stage="หลังติดตั้ง" data-cap="สันหลังคายกระดับและแผ่นโปร่งแสง"><img src="assets/warehouse-drone-front.webp?v=2" width="960" height="540" style="object-position:50% 50%" alt="ภาพโดรนด้านหน้าหลังคาโรงปุ๋ย APVC สีขาว สันหลังคายกระดับ" loading="lazy"><span class="pj-tag">หลังติดตั้ง</span></a>
+                <a href="assets/warehouse-drone-side.webp?v=2" data-zone="สร้างใหม่ทั้งหลัง" data-stage="หลังติดตั้ง" data-cap="แผ่นโปร่งแสงเรียงตลอดแนวหลังคา"><img src="assets/warehouse-drone-side.webp?v=2" width="960" height="540" style="object-position:40% 50%" alt="ภาพโดรนด้านข้างหลังคาโรงปุ๋ย APVC สีขาว เห็นแผ่นโปร่งแสงเรียงเป็นแถว" loading="lazy"><span class="pj-tag">หลังติดตั้ง</span></a>
+                <a href="assets/warehouse-inside.jpg" data-zone="สร้างใหม่ทั้งหลัง" data-stage="ระหว่างก่อสร้าง" data-cap="ภายในอาคาร เห็นแผ่นโปร่งแสงเป็นแถว"><img src="assets/warehouse-inside.jpg" width="1400" height="1050" alt="ภายในโรงปุ๋ยช่วงกว้าง หลังคาสลับแผ่นโปร่งแสง" loading="lazy"><span class="pj-tag">ภายใน</span></a>
+                <a href="assets/warehouse-skylight.jpg" data-zone="สร้างใหม่ทั้งหลัง" data-stage="ระหว่างก่อสร้าง" data-cap="แผ่นโปร่งแสงให้แสงธรรมชาติ"><img src="assets/warehouse-skylight.jpg" width="1400" height="1050" alt="ท้องหลังคาสีขาวและแผ่นโปร่งแสงบนโครงถักเหล็ก" loading="lazy"><span class="pj-tag">แผ่นโปร่งแสง</span></a>
+                <a href="assets/warehouse-ridge.jpg" data-zone="สร้างใหม่ทั้งหลัง" data-stage="ระหว่างก่อสร้าง" data-cap="สันหลังคายกระดับสองชั้น"><img src="assets/warehouse-ridge.jpg" width="1050" height="1400" style="object-position:50% 15%" alt="สันหลังคายกระดับของโรงปุ๋ยมองจากด้านล่าง" loading="lazy"><span class="pj-tag">สันหลังคา</span></a>
+                <a href="assets/warehouse-corner.jpg" data-zone="สร้างใหม่ทั้งหลัง" data-stage="ระหว่างก่อสร้าง" data-cap="มุมอาคารและแนวผนัง"><img src="assets/warehouse-corner.jpg" width="1400" height="1050" alt="มุมอาคารโรงปุ๋ยพร้อมผนังคอนกรีตและโครงหลังคา" loading="lazy"><span class="pj-tag">ภายนอก</span></a>
+                <a href="assets/warehouse-span.jpg" data-zone="สร้างใหม่ทั้งหลัง" data-stage="ระหว่างก่อสร้าง" data-cap="ช่วงกว้างภายในอาคาร" hidden>ภายในอีกมุม</a>
+                <a href="assets/warehouse-side.jpg" data-zone="สร้างใหม่ทั้งหลัง" data-stage="ระหว่างก่อสร้าง" data-cap="ด้านยาวของอาคารขณะติดตั้งหลังคา" hidden>ด้านยาวอาคาร</a>
+                <a href="assets/fertilizer-site-wide.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="หลังติดตั้ง" data-cap="หลังคาช่วงใหม่หลายอาคารในโรงงาน"><img src="assets/fertilizer-site-wide.webp" width="1400" height="934" alt="ภาพโดรนโรงงานปุ๋ย เห็นหลังคาสีขาวช่วงที่เปลี่ยนใหม่หลายอาคาร" loading="lazy"></a>
+                <a href="assets/fertilizer-after-wide.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="หลังติดตั้ง" data-cap="ใต้หลังคาใหม่สีขาว โปร่งและสว่าง"><img src="assets/fertilizer-after-wide.webp" width="1400" height="1050" style="object-position:50% 40%" alt="ใต้หลังคา APVC สีขาวบนโครงถักเหล็กสีแดงในโรงปุ๋ย หลังติดตั้ง" loading="lazy"></a>
+                <a href="assets/fertilizer-site-crane.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ระหว่างติดตั้ง" data-cap="เครนยกแผ่นหลังคาใหม่ขึ้นอาคาร"><img src="assets/fertilizer-site-crane.webp" width="1400" height="934" alt="ภาพโดรนเครนยกแผ่นหลังคา APVC สีขาวขึ้นหลังคาโรงงานปุ๋ย" loading="lazy"></a>
+                <a href="assets/fertilizer-site-ridge.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ระหว่างติดตั้ง" data-cap="เปลี่ยนหลังคาช่วงสันอาคาร"><img src="assets/fertilizer-site-ridge.webp" width="1400" height="934" alt="ภาพโดรนหลังคาสีขาวช่วงใหม่บนสันอาคารโรงงานปุ๋ย ข้างหลังคาเดิม" loading="lazy"></a>
+                <a href="assets/fertilizer-before-wide.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ก่อนติดตั้ง" data-cap="หลังคาเหล็กเดิมทั้งผืน"><img src="assets/fertilizer-before-wide.webp" width="1257" height="898" style="object-position:50% 50%" alt="หลังคาเหล็กเดิมของโรงปุ๋ยผืนใหญ่ มีลูกหมุนระบายอากาศ" loading="lazy"><span class="pj-tag is-old">ก่อน</span></a>
+                <a href="assets/fertilizer-before-under-1.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ก่อนติดตั้ง" data-cap="ใต้หลังคาเหล็กเดิม มีสนิมและคราบ"><img src="assets/fertilizer-before-under-1.webp" width="1108" height="1300" style="object-position:50% 45%" alt="ใต้หลังคาเหล็กเดิมของโรงงานปุ๋ย มีสนิมและคราบทั่วทั้งแผ่น" loading="lazy"></a>
+                <a href="assets/fertilizer-before-under-2.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ก่อนติดตั้ง" data-cap="ภายในโรงเก็บเดิม มืดและแผ่นผนังมีรู"><img src="assets/fertilizer-before-under-2.webp" width="1108" height="1327" style="object-position:50% 60%" alt="ภายในโรงเก็บปุ๋ยก่อนเปลี่ยนหลังคา มืดและมีแสงลอดรูแผ่นผนัง" loading="lazy"></a>
+                <a href="assets/fertilizer-before-under-3.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ก่อนติดตั้ง" data-cap="ท้องแผ่นหลังคาเดิมเปลี่ยนเป็นสีน้ำตาล"><img src="assets/fertilizer-before-under-3.webp" width="1108" height="1035" style="object-position:50% 50%" alt="ท้องแผ่นหลังคาเหล็กเดิมสีน้ำตาลบนโครงเหล็กในโรงงานปุ๋ย" loading="lazy"></a>
+                <a href="assets/fertilizer-sheets.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ก่อนติดตั้ง" data-cap="แผ่น APVC ใหม่วางบนหลังคาเดิม"><img src="assets/fertilizer-sheets.webp" width="1050" height="1400" style="object-position:50% 66%" alt="แผ่นหลังคา APVC สีขาวมัดวางบนหลังคาเหล็กเดิมของโรงปุ๋ย" loading="lazy"><span class="pj-tag is-old">แผ่นใหม่</span></a>
+                <a href="assets/fertilizer-measure.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ก่อนติดตั้ง" data-cap="วัดหน้างานบนหลังคาเดิม"><img src="assets/fertilizer-measure.webp" width="1108" height="830" style="object-position:50% 50%" alt="ทีมงานวัดระยะบนหลังคาเหล็กเดิมของโรงปุ๋ย" loading="lazy"><span class="pj-tag is-old">วัดหน้างาน</span></a>
+                <a href="assets/fertilizer-truck.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="ก่อนติดตั้ง" data-cap="ส่งแผ่นถึงหน้างาน"><img src="assets/fertilizer-truck.webp" width="1100" height="733" style="object-position:50% 50%" alt="รถส่งของ APVC ตราเบสเซอร์ และแผ่นหลังคาสีขาวหน้าโรงปุ๋ย" loading="lazy"><span class="pj-tag is-old">ส่งถึงหน้างาน</span></a>
+                <a href="assets/fertilizer-after-store.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="หลังติดตั้ง" data-cap="หลังคาใหม่เหนือพื้นที่เก็บปุ๋ย"><img src="assets/fertilizer-after-store.webp" width="1050" height="1400" style="object-position:50% 50%" alt="หลังคา APVC สีขาวเหนือกองถุงปุ๋ยในโรงปุ๋ย หลังติดตั้ง" loading="lazy"><span class="pj-tag">หลังติดตั้ง</span></a>
+                <a href="assets/fertilizer-after-front.webp" data-zone="เปลี่ยนหลังคาเดิม" data-stage="หลังติดตั้ง" data-cap="หลังคาใหม่บริเวณทางเข้าอาคาร"><img src="assets/fertilizer-after-front.webp" width="1050" height="1400" style="object-position:50% 50%" alt="หลังคา APVC สีขาวบริเวณทางเข้าโรงปุ๋ย มองจากด้านล่าง" loading="lazy"><span class="pj-tag">หลังติดตั้ง</span></a>
+              </div>
+            </article>
 
             <article class="pj is-full is-pair" data-cat="โรงงาน">
               <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>โรงงานเซรามิก</h3><p>ใต้หลังคาใหม่ โปร่งและสว่างขึ้น</p></header>
@@ -239,27 +290,6 @@
               </div>
             </article>
 
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>อาคารโรงงานสีขาว</h3><p>หลังคา ผนัง และบานเกล็ดเข้าชุด</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-new-white.webp" data-cap="หลังคา ผนัง และบานเกล็ดสีขาว สลับแผ่นโปร่งแสงบนหลังคา"><img src="assets/factory-new-white.webp" width="1400" height="788" style="object-position:45% 50%" alt="ภาพโดรนโรงงานหลังคาและผนัง APVC สีขาว สลับแผ่นโปร่งแสงสีฟ้า" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>หลังคาโรงงานผืนใหญ่</h3><p>แผ่นสีขาว พร้อมครอบสันหลังคา</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-long-white.webp" data-cap="ช่างกำลังติดครอบสันหลังคาโรงงาน"><img src="assets/factory-long-white.webp" width="1400" height="788" style="object-position:8% 50%" alt="ช่างติดตั้งครอบสันบนหลังคาโรงงาน APVC สีขาวผืนใหญ่" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>เปลี่ยนหลังคาเฉพาะส่วน</h3><p>แผ่นใหม่ข้างหลังคาเดิมที่เป็นสนิม</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-reroof-strip.webp" data-cap="แผ่นใหม่สีขาวและแผ่นโปร่งแสง ข้างหลังคาเดิม"><img src="assets/factory-reroof-strip.webp" width="1400" height="788" style="object-position:42% 50%" alt="หลังคา APVC สีขาวสลับแผ่นโปร่งแสง ข้างหลังคาเดิมที่มีคราบสนิม" loading="lazy"></a>
-              </div>
-            </article>
-
             <article class="pj is-full" data-cat="โรงงาน">
               <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>โรงงานน้ำแข็ง</h3><p>ทนความชื้น ไม่เป็นสนิม</p></header>
               <div class="pj-photos">
@@ -267,21 +297,18 @@
                 <a class="pj-wide" href="assets/ice-factory-outside.webp" data-cap="หลังคาสีขาวมองจากด้านนอก"><img src="assets/ice-factory-outside.webp" width="1400" height="788" alt="หลังคา APVC BESSER สีขาวของโรงงานน้ำแข็ง มองจากด้านนอก" loading="lazy"><span class="pj-tag">ภายนอก</span></a>
                 <a href="assets/ice-factory-under.webp" data-cap="ท้องแผ่นหลังคาบนโครงเหล็กสีน้ำเงิน"><img src="assets/ice-factory-under.webp" width="512" height="288" alt="ท้องแผ่นหลังคาบนโครงเหล็กสีน้ำเงิน โรงงานน้ำแข็ง" loading="lazy"><span class="pj-tag">ใต้หลังคา</span></a>
                 <a href="assets/ice-factory-ceiling.webp" data-cap="ลอนแผ่นใต้หลังคาระยะใกล้"><img src="assets/ice-factory-ceiling.webp" width="1108" height="1477" alt="ลอนแผ่นใต้หลังคาสีขาวภายในโรงงานน้ำแข็ง" loading="lazy"><span class="pj-tag">ลอนแผ่น</span></a>
-                <a href="assets/ice-factory-ceiling-2.webp" data-cap="ใต้หลังคาสีขาวเหนือแนวรางเครน"><img src="assets/ice-factory-ceiling-2.webp" width="972" height="941" alt="ท้องแผ่นหลังคาสีขาวเหนือรางเครนภายในโรงงานน้ำแข็ง" loading="lazy"></a>
               </div>
             </article>
 
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>หลังคาโรงงานหลายอาคาร</h3><p>หลังคายกสันระบายอากาศ</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-aerial-complex.webp" data-cap="ภาพมุมสูงกลุ่มอาคารโรงงาน"><img src="assets/factory-aerial-complex.webp" width="1400" height="788" style="object-position:28% 50%" alt="ภาพโดรนกลุ่มอาคารโรงงานหลังคายกสันระบายอากาศ" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="ผนังโรงงาน">
-              <header class="pj-head"><span class="pj-type">ผนังโรงงาน</span><h3>ผนังโรงงานสีเขียว</h3><p>ผนังพร้อมบานเกล็ดระบายอากาศ</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-wall-green.webp" data-cap="ผนังหน้าจั่วสีเขียวพร้อมบานเกล็ด"><img src="assets/factory-wall-green.webp" width="1400" height="788" style="object-position:22% 50%" alt="ผนังหน้าจั่วโรงงานสีเขียวพร้อมบานเกล็ดระบายอากาศ" loading="lazy"></a>
+            <article class="pj" data-cat="งานราชการ">
+              <header class="pj-head"><span class="pj-type">งานราชการ</span><h3>อบจ.นนทบุรี</h3><p>แผ่นขาวสลับแผ่นโปร่งแสง</p></header>
+              <div class="pj-photos">
+                <a class="pj-main" href="assets/work-factory-top.webp?v=wm2" data-stage="ระหว่างก่อสร้าง" data-cap="ระหว่างติดตั้งหลังคา อบจ.นนทบุรี แผ่นขาวสลับแผ่นโปร่งแสง"><img src="assets/work-factory-top.webp?v=wm2" width="1200" height="675" alt="หลังคา APVC ตราเบสเซอร์ อบจ.นนทบุรี สีขาวสลับแผ่นโปร่งแสงสีฟ้า ระหว่างติดตั้ง ภาพโดรนมุมบน" loading="lazy"></a>
+                <a href="assets/nonthaburi-truss-2.webp" data-stage="ระหว่างก่อสร้าง" data-cap="ใต้หลังคาช่วงกว้าง แสงผ่านแผ่นโปร่งแสงเป็นแถว"><img src="assets/nonthaburi-truss-2.webp" width="1108" height="1325" alt="ใต้หลังคา APVC บนโครงถักเหล็กสีขาวช่วงกว้าง มีแผ่นโปร่งแสงเป็นแถว" loading="lazy"></a>
+                <a href="assets/nonthaburi-truss-1.webp" data-stage="ระหว่างก่อสร้าง" data-cap="แผ่นหลังคาบนโครงถักเหล็กสีขาว"><img src="assets/nonthaburi-truss-1.webp" width="1108" height="1325" alt="ท้องแผ่นหลังคา APVC และแผ่นโปร่งแสงบนโครงถักเหล็กสีขาว" loading="lazy"></a>
+                <a href="assets/nonthaburi-done-1.webp?v=2" data-stage="หลังติดตั้ง" data-cap="หลังคาเสร็จแล้ว ปิดรอยต่อชิดผนังอาคาร"><img src="assets/nonthaburi-done-1.webp?v=2" width="1108" height="825" alt="หลังคา APVC สีขาวสลับแผ่นโปร่งแสงสีฟ้า ชิดผนังอาคาร หลังติดตั้ง" loading="lazy"></a>
+                <a href="assets/nonthaburi-done-2.webp?v=2" data-stage="หลังติดตั้ง" data-cap="ครอบปิดขอบหลังคาและรอยต่อผนัง"><img src="assets/nonthaburi-done-2.webp?v=2" width="960" height="740" alt="แผ่นครอบสีขาวปิดขอบหลังคา APVC และผนังแผ่นลอน" loading="lazy"></a>
+                <a href="assets/nonthaburi-done-3.webp?v=2" data-stage="หลังติดตั้ง" data-cap="หลังคาผืนกว้างหลังติดตั้งเสร็จ"><img src="assets/nonthaburi-done-3.webp?v=2" width="540" height="520" alt="หลังคา APVC สีขาวผืนกว้างสลับแผ่นโปร่งแสงสีฟ้า หลังติดตั้ง" loading="lazy"></a>
               </div>
             </article>
 
@@ -292,68 +319,6 @@
                 <a class="pj-wide" href="assets/water-roof-under.jpg" data-cap="ใต้หลังคาและโครงเหล็ก"><img src="assets/water-roof-under.jpg" width="1054" height="1400" alt="ท้องแผ่นหลังคาสีขาวบนโครงเหล็กคลุมระบบบำบัดน้ำ" loading="lazy"><span class="pj-tag">ใต้หลังคา</span></a>
                 <a href="assets/water-roof-frame.jpg" data-cap="โครงหลังคาและโครงผนัง"><img src="assets/water-roof-frame.jpg" width="1110" height="1135" style="object-position:50% 80%" alt="โครงหลังคาและโครงผนังด้านข้างของอาคารบำบัดน้ำ" loading="lazy"><span class="pj-tag">โครงผนัง</span></a>
                 <a href="assets/water-roof-profile.jpg" data-cap="ลอนแผ่นหลังคามองจากด้านข้าง"><img src="assets/water-roof-profile.jpg" width="1110" height="1312" style="object-position:50% 60%" alt="ลอนแผ่นหลังคาสีขาวมองจากด้านข้างอาคารบำบัดน้ำ" loading="lazy"><span class="pj-tag">ลอนแผ่น</span></a>
-              </div>
-            </article>
-
-            <article class="pj is-full" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>โรงปุ๋ย</h3><p>แผ่นขาวสลับแผ่นโปร่งแสง</p></header>
-              <div class="pj-photos">
-                <a class="pj-main" href="assets/warehouse-outside.jpg" data-cap="โรงปุ๋ยระหว่างก่อสร้าง"><img src="assets/warehouse-outside.jpg" width="1400" height="1050" alt="โรงปุ๋ยโครงเหล็กขนาดใหญ่มุงหลังคาแผ่นสีขาว ระหว่างก่อสร้าง" loading="lazy"></a>
-                <a href="assets/warehouse-inside.jpg" data-cap="ภายในอาคาร เห็นแผ่นโปร่งแสงเป็นแถว"><img src="assets/warehouse-inside.jpg" width="1400" height="1050" alt="ภายในโรงปุ๋ยช่วงกว้าง หลังคาสลับแผ่นโปร่งแสง" loading="lazy"><span class="pj-tag">ภายใน</span></a>
-                <a href="assets/warehouse-skylight.jpg" data-cap="แผ่นโปร่งแสงให้แสงธรรมชาติ"><img src="assets/warehouse-skylight.jpg" width="1400" height="1050" alt="ท้องหลังคาสีขาวและแผ่นโปร่งแสงบนโครงถักเหล็ก" loading="lazy"><span class="pj-tag">แผ่นโปร่งแสง</span></a>
-                <a href="assets/warehouse-ridge.jpg" data-cap="สันหลังคายกระดับสองชั้น"><img src="assets/warehouse-ridge.jpg" width="1050" height="1400" style="object-position:50% 15%" alt="สันหลังคายกระดับของโรงปุ๋ยมองจากด้านล่าง" loading="lazy"><span class="pj-tag">สันหลังคา</span></a>
-                <a href="assets/warehouse-corner.jpg" data-cap="มุมอาคารและแนวผนัง"><img src="assets/warehouse-corner.jpg" width="1400" height="1050" alt="มุมอาคารโรงปุ๋ยพร้อมผนังคอนกรีตและโครงหลังคา" loading="lazy"><span class="pj-tag">ภายนอก</span></a>
-                <a href="assets/warehouse-span.jpg" data-cap="ช่วงกว้างภายในอาคาร" hidden>ภายในอีกมุม</a>
-                <a href="assets/warehouse-side.jpg" data-cap="ด้านยาวของอาคารขณะติดตั้งหลังคา" hidden>ด้านยาวอาคาร</a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>หลังคาโรงงานสีเทา</h3><p>เสริมแผ่นโปร่งแสงเป็นจุด</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-skylight-grey.webp" data-cap="หลังคาสีเทาเสริมแผ่นโปร่งแสงเป็นจุด"><img src="assets/factory-skylight-grey.webp" width="1400" height="788" style="object-position:45% 50%" alt="หลังคาโรงงานสีเทาเสริมแผ่นโปร่งแสงเป็นจุด" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>อาคารขนถ่ายสินค้า</h3><p>หลังคาช่วงกว้างบนโครงถักเหล็ก</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-loading-hall.webp" data-cap="หลังคาและแผ่นปิดหน้าจั่วของอาคารขนถ่ายสินค้า"><img src="assets/factory-loading-hall.webp" width="1400" height="788" style="object-position:25% 50%" alt="อาคารขนถ่ายสินค้าในโรงงาน หลังคาช่วงกว้างบนโครงถักเหล็ก" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="ผนังโรงงาน">
-              <header class="pj-head"><span class="pj-type">ผนังโรงงาน</span><h3>ผนังโรงงานสีน้ำเงิน</h3><p>ผนังแผ่นลอนผืนยาว</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-wall-blue.webp" data-cap="ผนังแผ่นลอนสีน้ำเงินเหนือกันสาด"><img src="assets/factory-wall-blue.webp" width="1400" height="788" style="object-position:75% 50%" alt="ผนังแผ่นลอนสีน้ำเงินผืนยาวเหนือแนวกันสาดโรงงาน" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>หลังคาโค้งหลายอาคาร</h3><p>แผ่นสีขาวผืนยาวทั้งโครงการ</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-multi-white.webp" data-cap="ภาพมุมสูงหลังคาโค้งสีขาวหลายอาคาร"><img src="assets/factory-multi-white.webp" width="1400" height="781" style="object-position:45% 50%" alt="ภาพโดรนหลังคาโค้งสีขาวผืนยาวหลายอาคารเรียงกัน" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>หลังคาคลุมถังน้ำ</h3><p>ต่อจากอาคารเดิม</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/factory-tank-cover.webp" data-cap="หลังคาสีขาวคลุมถังน้ำ ต่อจากอาคารเดิม"><img src="assets/factory-tank-cover.webp" width="1400" height="788" style="object-position:35% 50%" alt="หลังคา APVC สีขาวคลุมถังน้ำข้างอาคารโรงงานเดิม" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>โครงการขนาดใหญ่</h3><p>สว่างด้วยแสงธรรมชาติ</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/work-factory-top.webp?v=wm2" data-cap="ระหว่างติดตั้งหลังคาโครงการขนาดใหญ่ แผ่นขาวสลับแผ่นโปร่งแสง"><img src="assets/work-factory-top.webp?v=wm2" width="1200" height="675" alt="หลังคาโรงงาน APVC ตราเบสเซอร์ สีขาวสลับแผ่นโปร่งแสงสีฟ้า ระหว่างติดตั้ง ภาพโดรนมุมบน" loading="lazy"></a>
-              </div>
-            </article>
-
-            <article class="pj" data-cat="โรงงาน">
-              <header class="pj-head"><span class="pj-type">โรงงาน</span><h3>หลังคาอาคารโรงงาน</h3><p>แผ่นสีขาวผืนยาวตลอดอาคาร</p></header>
-              <div class="pj-photos is-single">
-                <a href="assets/proj-factory-roofwall.webp?v=wm2" data-cap="หลังคาอาคารโรงงาน"><img src="assets/proj-factory-roofwall.webp?v=wm2" width="548" height="365" alt="งานหลังคาโรงงาน APVC ตราเบสเซอร์ สีขาว" loading="lazy"></a>
               </div>
             </article>
 
@@ -628,6 +593,6 @@
     window.addEventListener('scroll', s, { passive: true }); s();
   })();
   </script>
-  <script src="project-gallery.js?v=9"></script>
+  <script src="project-gallery.js?v=12"></script>
 </body>
 </html>
